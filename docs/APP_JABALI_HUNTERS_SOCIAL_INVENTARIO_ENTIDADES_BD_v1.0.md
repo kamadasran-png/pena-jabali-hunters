@@ -30,6 +30,7 @@ Entidades incluidas:
 - `membership_requests`: solicitudes de incorporación.
 - `memberships`: periodos individuales de vigencia.
 - `payments`: registro e historial de operaciones de pago.
+- `stripe_events`: registro auxiliar de eventos recibidos de Stripe, con control de unicidad, procesamiento, trazabilidad y recuperación.
 
 La cuenta, el perfil, la identidad de socio y cada periodo de membresía son conceptos diferenciados.
 
@@ -79,6 +80,7 @@ Los roles administrativos son independientes de la condición de socio. Las regl
 Se identifican como relaciones auxiliares que deben estudiarse en el diseño detallado:
 - `post_media`: asociación entre publicaciones y archivos multimedia.
 - `follow_requests`: solicitudes para seguir perfiles privados, si el diseño confirma que conviene mantenerlas como entidad separada de `follows`.
+- `stripe_events`: entidad auxiliar para registrar los eventos de Stripe recibidos y evitar reprocesamientos; se incorpora al inventario por decisión de la auditoría APP 2.1.3.5.
 - Otras tablas auxiliares que resulten necesarias para integridad referencial, trazabilidad o relaciones de muchos a muchos.
 
 La inclusión de estas relaciones en el inventario no anticipa todavía la decisión final sobre su implementación como tablas independientes.
