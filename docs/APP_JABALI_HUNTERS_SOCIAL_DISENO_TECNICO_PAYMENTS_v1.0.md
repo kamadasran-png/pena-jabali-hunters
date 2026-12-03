@@ -31,9 +31,9 @@ Nombre: `public.payments`.
 | `stripe_payment_intent_id` | `TEXT` | NULL | Identificador de PaymentIntent |
 | `importe` | `NUMERIC(10,2)` | NOT NULL | Importe original de la operación |
 | `moneda` | `CHAR(3)` | NOT NULL | Código ISO 4217; inicialmente `EUR` |
-| `estado` | `VARCHAR(20)` | NOT NULL | Estado económico del intento |
+| `estado` | `VARCHAR(20)` | NOT NULL | Estado económico: `PENDIENTE`, `CONFIRMADO`, `FALLIDO` o `REEMBOLSADO` |
+| `estado_revision` | `VARCHAR(20)` | NOT NULL | DEFAULT `NORMAL`; `NORMAL`, `EN_REVISION` o `RESUELTA` |
 | `fecha_pago` | `TIMESTAMPTZ` | NULL | Momento de confirmación verificada |
-| `referencia_evento` | `TEXT` | NULL | Identificador del evento Stripe procesado |
 | `fecha_reembolso` | `TIMESTAMPTZ` | NULL | Fecha de confirmación del reembolso |
 | `importe_reembolsado` | `NUMERIC(10,2)` | NOT NULL | DEFAULT 0; importe acumulado reembolsado |
 | `created_at` | `TIMESTAMPTZ` | NOT NULL | DEFAULT `now()` |
@@ -49,7 +49,18 @@ Se proponen los siguientes valores cerrados:
 - `CONFIRMADO`: Stripe ha confirmado el cobro y el backend ha verificado y registrado correctamente la operación.
 - `FALLIDO`: el intento no se ha completado.
 - `REEMBOLSADO`: el importe completo ha sido devuelto y el reembolso ha sido confirmado.
-- `EN_REVISION`: existe una discrepancia o incidencia que requiere comprobación.
+El estado económico admite exclusivamente:
+- `PENDIENTE`: el intento se ha iniciado, pero no existe confirmación definitiva del cobro.
+- `CONFIRMADO`: Stripe ha confirmado el cobro y el backend ha verificado y registrado la operación.
+- `FALLIDO`: el intento no se ha completado.
+- `REEMBOLSADO`: el importe completo ha sido devuelto y el reembolso ha sido confirmado.
+
+La revisión se representa en un campo independiente `estado_revision`:
+- `NORMAL`: no hay incidencia pendiente.
+- `EN_REVISION`: existe una discrepancia, duplicidad o incidencia que requiere comprobación.
+- `RESUELTA`: la incidencia fue revisada y cerrada.
+
+Así, un cobro que Stripe ha realizado realmente puede conservar `estado = CONFIRMADO` y, al mismo tiempo, `estado_revision = EN_REVISION`. La revisión administrativa nunca debe ocultar ni alterar el hecho económico del cobro.
 
 El estado de `payments` es independiente del estado de `memberships`. Ambos registros deberán coordinarse mediante operaciones de backend seguras.
 
@@ -93,7 +104,9 @@ La estrategia concreta de restricciones, claves de idempotencia y tratamiento de
 
 Si Stripe confirma un pago, pero el backend no consigue completar la activación de la membresía, el sistema deberá conservar la confirmación y permitir recuperar el proceso sin cobrar de nuevo al usuario.
 
-Cuando exista una discrepancia entre Stripe y la base de datos, o no pueda verificarse una operación, el registro quedará en `EN_REVISION`.
+Cuando exista una discrepancia entre Stripe y la base de datos, o no pueda verificarse una operación, se marcará `estado_revision = EN_REVISION`. El estado económico reflejará únicamente lo que pueda acreditarse: no se marcará como `CONFIRMADO` un cobro cuya realización no haya sido verificada.
+
+Si Stripe confirma un segundo cobro efectivo para un periodo que ya tiene otro cobro válido, ambos hechos económicos se conservarán: el segundo pago podrá figurar como `CONFIRMADO` y `estado_revision = EN_REVISION`. No generará otra membresía ni otra activación. La eventual devolución se resolverá por el procedimiento autorizado.
 
 Una operación dudosa no activará una membresía hasta que se resuelva la incidencia con evidencia fiable.
 
@@ -125,7 +138,8 @@ Los reembolsos deberán basarse en confirmaciones fiables del proveedor y ser pr
 - Clave primaria sobre `id`.
 - Clave foránea `membership_id` hacia `memberships(id)`.
 - Clave foránea `user_id` hacia `auth.users(id)`.
-- Restricción de estado para admitir exclusivamente los cinco valores definidos.
+- Restricción de `estado` para admitir exclusivamente `PENDIENTE`, `CONFIRMADO`, `FALLIDO` y `REEMBOLSADO`.
+- Restricción de `estado_revision` para admitir exclusivamente `NORMAL`, `EN_REVISION` y `RESUELTA`.
 - `importe` deberá ser mayor que cero.
 - `importe_reembolsado` no podrá ser negativo ni superar el importe original.
 - `moneda` se almacenará en formato de tres caracteres ISO 4217.
@@ -148,8 +162,9 @@ La estrategia definitiva de unicidad deberá contemplar valores nulos y los dist
 
 1. Modelo definitivo de reembolsos parciales y su efecto sobre la membresía.
 2. Tratamiento de disputas, contracargos y pagos reclamados.
-3. Catálogo detallado de eventos Stripe que se aceptarán.
-4. Restricciones únicas concretas para eventos, sesiones e intenciones de pago.
+3. Diseño de la entidad auxiliar `stripe_events` para conservar los eventos recibidos y su procesamiento.
+4. Catálogo detallado de eventos Stripe que se aceptarán.
+5. Restricciones únicas concretas para sesiones e intenciones de pago.
 5. Procedimiento de conciliación y recuperación ante fallos parciales.
 6. Reglas de caducidad de sesiones y de intentos pendientes.
 7. Política de conservación de registros y datos económicos.
@@ -165,7 +180,7 @@ Quedan aprobados:
 - comprobación de importe, moneda, usuario y operación;
 - idempotencia y prevención de activaciones duplicadas;
 - conservación y recuperación de pagos confirmados ante fallos de activación;
-- estado `EN_REVISION` ante discrepancias;
+- separación entre estado económico y estado de revisión; cobros efectivos duplicados conservados como `CONFIRMADO` y marcados `EN_REVISION` cuando corresponda;
 - conservación del importe original y registro separado de reembolsos;
 - reembolso íntegro confirmado con estado `REEMBOLSADO` y pérdida de vigencia de la membresía;
 - revisión de reembolsos parciales sin cambio automático de vigencia;
