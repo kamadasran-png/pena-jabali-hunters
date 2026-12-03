@@ -33,7 +33,7 @@ Se incorporará a `memberships` el campo:
 
 El campo será nullable porque las renovaciones ordinarias no requieren una nueva solicitud administrativa.
 
-En altas iniciales y reingresos, el periodo deberá conservar la referencia a la solicitud aprobada que permitió iniciar el proceso.
+En altas iniciales y reingresos, el periodo deberá conservar la referencia a la solicitud aprobada que permitió iniciar el proceso. Para la primera alta, `member_id` podrá permanecer nulo mientras el periodo esté pendiente; el backend creará la identidad `members`, asignará el número y vinculará el periodo en la operación de activación. En renovaciones y reingresos verificados, `member_id` existirá desde el inicio.
 
 ### 2.2 Membresía y pagos
 
@@ -86,7 +86,9 @@ Cada periodo de membresía admitirá como máximo un pago confirmado válido.
 
 Los distintos intentos fallidos podrán permanecer asociados al mismo periodo. Si se detectan dos cobros efectivos para un único periodo:
 - no se creará otra membresía;
-- el segundo cobro quedará en estado `EN_REVISION` o en el tratamiento de incidencia que se defina;
+- cada cobro realmente efectuado conservará su estado económico `CONFIRMADO`;
+- el cobro duplicado se marcará adicionalmente con `estado_revision = EN_REVISION`;
+- los cobros efectivos no se etiquetarán como fallidos solo por estar sujetos a revisión;
 - se conservarán las referencias de Stripe y la trazabilidad;
 - la administración podrá conciliar la operación y decidir el eventual reembolso conforme al procedimiento económico.
 
@@ -97,6 +99,8 @@ La unicidad deberá garantizarse en backend y base de datos, no solo mediante co
 La confirmación del pago y la activación de la membresía deberán coordinarse mediante operaciones seguras del backend.
 
 El mecanismo deberá garantizar que:
+Los eventos recibidos de Stripe se conservarán en una entidad auxiliar `stripe_events`, con identificador externo único, tipo de evento, fechas relevantes, estado de procesamiento y referencia al pago cuando pueda determinarse. Se conservarán los datos mínimos necesarios para trazabilidad y recuperación, sin almacenar datos completos de tarjetas ni información sensible innecesaria.
+
 - un mismo evento de Stripe no se procese dos veces con efectos duplicados;
 - un mismo cobro no active más de una membresía;
 - una repetición o recuperación de un proceso interrumpido no genere un nuevo pago, socio o periodo;
