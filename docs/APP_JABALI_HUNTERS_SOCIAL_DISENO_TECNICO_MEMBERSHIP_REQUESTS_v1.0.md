@@ -61,7 +61,9 @@ Los estados y transiciones deberán cambiarse exclusivamente mediante operacione
 
 Una cuenta solo podrá mantener una solicitud no resuelta. Una solicitud aprobada que aún no haya completado el pago seguirá bloqueando la presentación de otra solicitud.
 
-Una vez resuelta o retirada la solicitud, el usuario podrá presentar otra cuando corresponda.
+Una solicitud `APROBADA` seguirá contando como no resuelta mientras no exista una membresía vinculada y activada tras la confirmación fiable del pago. Cuando esa activación se complete, la solicitud conservará históricamente el estado `APROBADA`, pero dejará de contar como pendiente de resolución a efectos de impedir nuevas solicitudes. Una solicitud posterior solo procederá cuando exista una nueva situación que lo permita, como el reingreso tras la caducidad de una membresía anterior.
+
+Una vez rechazada, retirada o completada mediante la activación, la solicitud dejará de bloquear otra solicitud cuando corresponda.
 
 ### 5.2 Rechazo y comunicación
 
