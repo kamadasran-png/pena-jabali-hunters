@@ -19,9 +19,11 @@ La aprobación de este documento no autoriza crear tablas, ejecutar SQL, configu
 
 ## 2. Relación con la identidad del socio
 
-Cada membresía estará vinculada a `members.id` mediante `member_id`.
+Cada membresía activada estará vinculada a `members.id` mediante `member_id`. Durante una primera incorporación, el periodo podrá existir en estado `PENDIENTE` con `member_id` nulo, porque la identidad institucional y el número de socio solo se crean después de confirmar el primer pago.
 
-La membresía pertenece a la identidad institucional del socio, no al perfil social. Por tanto, la existencia o integridad de `profiles` no condicionará la vigencia de una membresía.
+La nulabilidad queda limitada a ese caso: una membresía pendiente de primera alta, vinculada a una solicitud aprobada. En cuanto se confirma el pago, el backend crea la identidad `members`, asigna el número de socio y vincula la membresía en una única operación atómica. Desde la activación, `member_id` será obligatorio y no podrá quedar nulo.
+
+Las renovaciones y los reingresos verificados ya disponen de identidad institucional, por lo que `member_id` será obligatorio también en sus periodos pendientes. La membresía pertenece a la identidad institucional del socio, no al perfil social; la existencia o integridad de `profiles` no condicionará su vigencia.
 
 Una persona que reingrese tras una caducidad conservará su identidad institucional y número histórico cuando la administración haya verificado que se trata de la misma persona. El nuevo periodo se registrará como una nueva fila.
 
@@ -32,7 +34,7 @@ Nombre: `public.memberships`.
 | Campo | Tipo PostgreSQL | Nulabilidad | Valor predeterminado / regla |
 |---|---|---|---|
 | `id` | `UUID` | NOT NULL | PK; generado por el sistema |
-| `member_id` | `UUID` | NOT NULL | FK a `members(id)` |
+| `member_id` | `UUID` | NULL solo mientras la primera alta esté pendiente | FK a `members(id)`; obligatorio al activar |
 | `fecha_inicio` | `DATE` | NULL hasta activación | Primer día de vigencia, incluido |
 | `fecha_fin` | `DATE` | NULL hasta activación | Último día de vigencia, incluido |
 | `importe` | `NUMERIC(10,2)` | NOT NULL | Importe del periodo; cuota ordinaria aprobada: 19,90 € |
@@ -129,7 +131,9 @@ Los reembolsos parciales y su efecto sobre la vigencia no quedan definidos en es
 - Clave foránea `cancelado_por` hacia `auth.users(id)`.
 - Restricción de estado para admitir exclusivamente los cinco valores definidos.
 - `importe` no podrá ser negativo.
-- Cuando el periodo esté activado, `fecha_inicio` y `fecha_fin` deberán existir y `fecha_fin` no podrá ser anterior a `fecha_inicio`.
+- Cuando el periodo esté activado, `member_id`, `fecha_inicio` y `fecha_fin` deberán existir; `fecha_fin` no podrá ser anterior a `fecha_inicio`.
+- `member_id` solo podrá ser nulo en un periodo `PENDIENTE` de primera incorporación, con `membership_request_id` asociado y antes de crear la identidad institucional.
+- Los periodos pendientes de renovación o reingreso deberán tener `member_id` desde su creación.
 - Una membresía cancelada deberá conservar fecha, responsable y motivo de cancelación.
 - Índice por `member_id` para consultar el historial de periodos del socio.
 - Se estudiará una restricción que impida periodos activos solapados para una misma identidad.
@@ -160,7 +164,8 @@ La estrategia concreta para evitar solapamientos y resolver operaciones simultá
 
 Quedan aprobados:
 - un registro independiente por cada periodo de membresía;
-- la relación de cada periodo con `members`;
+- la relación de cada periodo activado con `members`;
+- la excepción temporal y estrictamente limitada de `member_id` nulo para la primera alta pendiente, con vinculación obligatoria al activar;
 - la cuota ordinaria de 19,90 € por doce meses y la renovación manual;
 - la definición inclusiva de las fechas de inicio y fin;
 - la ventana de renovación anticipada de los últimos 30 días;
