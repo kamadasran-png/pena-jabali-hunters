@@ -165,11 +165,11 @@ La estrategia definitiva de unicidad deberá contemplar valores nulos y los dist
 3. Diseño de la entidad auxiliar `stripe_events` para conservar los eventos recibidos y su procesamiento.
 4. Catálogo detallado de eventos Stripe que se aceptarán.
 5. Restricciones únicas concretas para sesiones e intenciones de pago.
-5. Procedimiento de conciliación y recuperación ante fallos parciales.
-6. Reglas de caducidad de sesiones y de intentos pendientes.
-7. Política de conservación de registros y datos económicos.
-8. Matriz RLS y permisos administrativos detallados.
-9. Tratamiento de pagos confirmados tardíamente o recibidos después de una cancelación.
+6. Procedimiento de conciliación y recuperación ante fallos parciales.
+7. Reglas de caducidad de sesiones y de intentos pendientes.
+8. Política de conservación de registros y datos económicos.
+9. Matriz RLS y permisos administrativos detallados.
+10. Tratamiento de pagos confirmados tardíamente o recibidos después de una cancelación.
 
 ## 12. Criterio de cierre
 
