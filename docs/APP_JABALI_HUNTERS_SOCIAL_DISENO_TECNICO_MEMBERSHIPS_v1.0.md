@@ -35,6 +35,7 @@ Nombre: `public.memberships`.
 |---|---|---|---|
 | `id` | `UUID` | NOT NULL | PK; generado por el sistema |
 | `member_id` | `UUID` | NULL solo mientras la primera alta esté pendiente | FK a `members(id)`; obligatorio al activar |
+| `membership_request_id` | `UUID` | NULL en renovaciones ordinarias | FK a `membership_requests(id)`; referencia la solicitud de alta o reingreso cuando corresponda |
 | `fecha_inicio` | `DATE` | NULL hasta activación | Primer día de vigencia, incluido |
 | `fecha_fin` | `DATE` | NULL hasta activación | Último día de vigencia, incluido |
 | `importe` | `NUMERIC(10,2)` | NOT NULL | Importe del periodo; cuota ordinaria aprobada: 19,90 € |
@@ -128,6 +129,7 @@ Los reembolsos parciales y su efecto sobre la vigencia no quedan definidos en es
 
 - Clave primaria sobre `id`.
 - Clave foránea `member_id` hacia `members(id)`.
+- Clave foránea `membership_request_id` hacia `membership_requests(id)`.
 - Clave foránea `cancelado_por` hacia `auth.users(id)`.
 - Restricción de estado para admitir exclusivamente los cinco valores definidos.
 - `importe` no podrá ser negativo.
