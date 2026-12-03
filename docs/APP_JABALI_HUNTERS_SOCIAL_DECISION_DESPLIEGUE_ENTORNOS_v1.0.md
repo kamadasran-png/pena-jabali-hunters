@@ -50,7 +50,7 @@ La asignación definitiva de proyectos, cuentas, buckets y credenciales se resol
 2. Generación de una previsualización.
 3. Pruebas funcionales y de seguridad.
 4. Revisión y aprobación expresa del cambio.
-5. Integración en `main) mediante el procedimiento autorizado.
+5. Integración en `main` mediante el procedimiento autorizado.
 6. Despliegue de producción y comprobación posterior.
 
 Ningún cambio pasará automáticamente a producción por el mero hecho de estar terminado.
