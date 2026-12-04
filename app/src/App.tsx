@@ -1,7 +1,7 @@
 import { useState } from "react";
 import {
   Bell, Bookmark, Camera, ChevronDown, Compass, Home, Image,
-  LogOut, Menu, MessageCircle, MoreHorizontal, PlayCircle, Plus,
+  Menu, MessageCircle, MoreHorizontal, PlayCircle, Plus,
   Search, Settings, ShieldCheck, ThumbsUp, Users, X
 } from "lucide-react";
 
