@@ -1,202 +1,62 @@
-import { useState } from "react";
-import {
-  Bell, Bookmark, Camera, ChevronDown, Compass, Home, Image,
-  Menu, MessageCircle, MoreHorizontal, PlayCircle, Plus,
-  Search, Settings, ShieldCheck, ThumbsUp, Users, X
-} from "lucide-react";
+import { useMemo, useState } from "react";
+import { Bell, Bookmark, Camera, Check, ChevronRight, CirclePlay, Compass, Home, Image, Mail, Menu, MessageCircle, MoreHorizontal, Play, Plus, Search, Settings, ShieldCheck, ThumbsUp, UserRound, Users, Video, X } from "lucide-react";
 
-type NavItem = { label: string; icon: typeof Home };
-
-const navigation: NavItem[] = [
-  { label: "Inicio", icon: Home },
-  { label: "Comunidad", icon: Users },
-  { label: "Grupos", icon: Compass },
-  { label: "JH TV", icon: PlayCircle },
-  { label: "Blog", icon: Image },
-];
-
+type Page = "Inicio" | "Comunidad" | "Grupos" | "JH TV" | "Blog" | "Mi perfil";
+const nav: {label:Page; icon: typeof Home}[] = [{label:"Inicio",icon:Home},{label:"Comunidad",icon:Users},{label:"Grupos",icon:Compass},{label:"JH TV",icon:CirclePlay},{label:"Blog",icon:Image},{label:"Mi perfil",icon:UserRound}];
 const posts = [
-  {
-    id: 1,
-    name: "Álvaro Martín",
-    initials: "AM",
-    role: "Socio · Caza menor",
-    time: "Hace 18 min",
-    text: "Una mañana de campo para disfrutar sin mirar el reloj. Lo mejor, como siempre, compartir la jornada y aprender unos de otros.",
-    tags: ["#VidaDeCampo", "#CazaMenor"],
-    image: "https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=1200&q=85",
-    imageAlt: "Sendero entre árboles en un bosque",
-    likes: 24,
-    comments: 6,
-  },
-  {
-    id: 2,
-    name: "Marta Ruiz",
-    initials: "MR",
-    role: "Socia · Fotografía y naturaleza",
-    time: "Hace 1 h",
-    text: "A veces el mejor recuerdo de una salida es detenerse un momento y observar lo que tenemos alrededor.",
-    tags: ["#Naturaleza", "#Fotografía"],
-    image: "https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1200&q=85",
-    imageAlt: "Luz natural entre las copas de los árboles",
-    likes: 18,
-    comments: 3,
-  },
+{id:1,name:"Álvaro Martín",initials:"AM",topic:"Caza menor",time:"Hace 18 min",text:"Una mañana de campo para disfrutar sin mirar el reloj. Lo mejor, como siempre, compartir la jornada y aprender unos de otros.",tags:["Vida de campo","Caza menor"],image:"https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=1200&q=85",alt:"Sendero entre árboles",likes:24,comments:6},
+{id:2,name:"Marta Ruiz",initials:"MR",topic:"Fotografía y naturaleza",time:"Hace 1 h",text:"A veces el mejor recuerdo de una salida es detenerse un momento y observar lo que tenemos alrededor.",tags:["Naturaleza","Fotografía"],image:"https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1200&q=85",alt:"Luz entre las copas de los árboles",likes:18,comments:3},
+{id:3,name:"Sergio López",initials:"SL",topic:"Caza mayor",time:"Ayer",text:"Preparando la próxima salida con respeto por el entorno y mucha ilusión. ¿Qué equipo no puede faltar en vuestra mochila?",tags:["Caza mayor","Preparación"],image:"https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1200&q=85",alt:"Bosque de montaña",likes:31,comments:9}
 ];
+const people=[{name:"Álvaro Martín",initials:"AM",town:"Albacete",interests:"Caza menor · Perros"},{name:"Marta Ruiz",initials:"MR",town:"Valencia",interests:"Fotografía · Naturaleza"},{name:"Sergio López",initials:"SL",town:"Cuenca",interests:"Caza mayor · Recechos"},{name:"Elena García",initials:"EG",town:"Alicante",interests:"Perros de caza · Campo"}];
+const groups=[
+{id:1,title:"Caza mayor",desc:"Jornadas, recechos, aguardos y experiencias.",members:86,kind:"Modalidades",image:"https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=900&q=85"},
+{id:2,title:"Fotografía y naturaleza",desc:"Imágenes, fauna, paisajes y momentos del campo.",members:124,kind:"Naturaleza",image:"https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=900&q=85"},
+{id:3,title:"Conversaciones generales",desc:"Un espacio para charlar y conocernos mejor.",members:153,kind:"Comunidad",image:"https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=900&q=85"},
+{id:4,title:"Perros de caza",desc:"Cuidados, adiestramiento y experiencias.",members:67,kind:"Afición",image:"https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=900&q=85"},
+{id:5,title:"Caza menor",desc:"Perdiz, conejo, liebre y jornadas compartidas.",members:92,kind:"Modalidades",image:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=85"},
+{id:6,title:"Cetrería y tradición",desc:"Cultura cinegética y conocimiento.",members:41,kind:"Cultura",image:"https://images.unsplash.com/photo-1474511320723-9a56873867b5?auto=format&fit=crop&w=900&q=85"}];
+const videos=[
+{id:1,title:"La vida del bosque en otoño",kind:"Naturaleza",duration:"08:42",image:"https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1000&q=85",desc:"Un recorrido visual por los paisajes y sonidos del monte."},
+{id:2,title:"Una jornada al amanecer",kind:"Jornadas",duration:"12:16",image:"https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=1000&q=85",desc:"Preparativos, compañerismo y respeto por el entorno."}];
+const articles=[
+{id:1,title:"El valor de conservar nuestros paisajes",kind:"Naturaleza",date:"02 dic 2026",image:"https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=1000&q=85",excerpt:"El cuidado del entorno forma parte de nuestra manera de entender el campo.",body:"Conservar el paisaje es una tarea compartida. Conocer el territorio, respetar sus ciclos y cuidar los espacios naturales ayuda a mantener viva una relación responsable con el campo. La observación, la limpieza y la transmisión de buenas prácticas forman parte de ese compromiso."},
+{id:2,title:"Tradición, convivencia y cultura cinegética",kind:"Cultura",date:"28 nov 2026",image:"https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1000&q=85",excerpt:"Las experiencias compartidas y el respeto mutuo mantienen viva una cultura.",body:"La cultura cinegética también se construye con convivencia, conocimiento y responsabilidad. Escuchar a quienes llevan años en el campo y acompañar a quienes empiezan permite compartir experiencias y conservar tradiciones desde el respeto."},
+{id:3,title:"Consejos para fotografiar la naturaleza",kind:"Fotografía",date:"21 nov 2026",image:"https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1000&q=85",excerpt:"Paciencia, luz y discreción para captar el entorno sin alterarlo.",body:"La fotografía de naturaleza exige paciencia y discreción. Aprovechar la luz disponible, mantener una distancia prudente y evitar alterar el comportamiento de los animales son principios básicos para conseguir imágenes respetuosas con el entorno."}];
+const gallery=["photo-1473448912268-2022ce9509d8","photo-1448375240586-882707db888b","photo-1511497584788-876760111969","photo-1500530855697-b586d89ba3ee","photo-1474511320723-9a56873867b5","photo-1500534623283-312aade485b7"].map(id=>`https://images.unsplash.com/${id}?auto=format&fit=crop&w=700&q=85`);
 
-function App() {
-  const [active, setActive] = useState("Inicio");
-  const [liked, setLiked] = useState<number[]>([]);
-  const [mobileMenu, setMobileMenu] = useState(false);
-  const [saved, setSaved] = useState<number[]>([]);
-
-  const toggleLike = (id: number) => {
-    setLiked((current) => current.includes(id) ? current.filter((item) => item !== id) : [...current, id]);
-  };
-  const toggleSave = (id: number) => {
-    setSaved((current) => current.includes(id) ? current.filter((item) => item !== id) : [...current, id]);
-  };
-
-  return (
-    <div className="app-shell">
-      <aside className={`sidebar ${mobileMenu ? "sidebar-open" : ""}`}>
-        <div className="brand">
-          <div className="brand-mark">JH</div>
-          <div><strong>JABALÍ HUNTERS</strong><span>SOCIAL</span></div>
-          <button className="icon-button mobile-close" aria-label="Cerrar menú" onClick={() => setMobileMenu(false)}><X size={19} /></button>
-        </div>
-
-        <div className="sidebar-label">MENÚ PRINCIPAL</div>
-        <nav className="main-nav" aria-label="Navegación principal">
-          {navigation.map(({ label, icon: Icon }) => (
-            <button key={label} className={`nav-link ${active === label ? "active" : ""}`} onClick={() => { setActive(label); setMobileMenu(false); }}>
-              <Icon size={19} strokeWidth={1.8} /><span>{label}</span>
-              {label === "Comunidad" && <span className="nav-count">24</span>}
-            </button>
-          ))}
-        </nav>
-
-        <div className="sidebar-label groups-label">TUS ESPACIOS <button aria-label="Ver espacios"><Plus size={15} /></button></div>
-        <button className="space-link" onClick={() => setActive("Caza mayor")}><span className="space-dot amber" />Caza mayor</button>
-        <button className="space-link" onClick={() => setActive("Fotografía y naturaleza")}><span className="space-dot green" />Fotografía y naturaleza</button>
-        <button className="space-link" onClick={() => setActive("Conversaciones generales")}><span className="space-dot blue" />Conversaciones generales</button>
-
-        <div className="sidebar-bottom">
-          <div className="membership-card">
-            <div className="membership-icon"><ShieldCheck size={18} /></div>
-            <div><strong>Comunidad JH</strong><span>Un punto de encuentro</span></div>
-          </div>
-          <button className="profile-mini" onClick={() => setActive("Mi perfil")}>
-            <div className="avatar avatar-user">JP</div>
-            <div className="profile-mini-copy"><strong>Tu perfil</strong><span>Ver cuenta</span></div>
-            <Settings size={17} className="muted-icon" />
-          </button>
-        </div>
-      </aside>
-
-      {mobileMenu && <button className="mobile-scrim" aria-label="Cerrar menú" onClick={() => setMobileMenu(false)} />}
-
-      <main className="main-area">
-        <header className="topbar">
-          <div className="topbar-left">
-            <button className="icon-button mobile-menu-button" aria-label="Abrir menú" onClick={() => setMobileMenu(true)}><Menu size={21} /></button>
-            <div className="breadcrumb">Jabalí Hunters <span>/</span> <strong>{active}</strong></div>
-          </div>
-          <div className="topbar-actions">
-            <label className="search-box"><Search size={17} /><input aria-label="Buscar" placeholder="Buscar en la comunidad..." /></label>
-            <button className="icon-button notification-button" aria-label="Notificaciones"><Bell size={19} /><i /></button>
-            <button className="top-avatar" aria-label="Abrir perfil">JP</button>
-          </div>
-        </header>
-
-        <div className="page-content">
-          <div className="demo-notice"><span className="demo-dot" /> VISTA DE DEMOSTRACIÓN <span>·</span> Contenido y perfiles ficticios</div>
-
-          <section className="welcome-row">
-            <div>
-              <p className="eyebrow">EL PUNTO DE ENCUENTRO</p>
-              <h1>{active === "Inicio" ? "La comunidad, en marcha." : active}</h1>
-              <p className="welcome-subtitle">Comparte experiencias, descubre historias y conecta con otros apasionados del campo.</p>
-            </div>
-            <button className="primary-button" onClick={() => document.getElementById("composer")?.scrollIntoView({ behavior: "smooth" })}><Plus size={18} /> Crear publicación</button>
-          </section>
-
-          <section className="hero-card">
-            <div className="hero-copy">
-              <span className="hero-kicker">PEÑA JABALÍ HUNTERS</span>
-              <h2>Unidos por el campo.<br /><em>Conectados por la pasión.</em></h2>
-              <p>Un espacio para compartir jornadas, conocimientos, fotografías y buenos momentos.</p>
-              <button className="hero-link" onClick={() => setActive("Comunidad")}>Descubrir la comunidad <span>→</span></button>
-            </div>
-            <div className="hero-stats">
-              <div><strong>01</strong><span>Una comunidad</span></div>
-              <div><strong>100%</strong><span>Pasión por el campo</span></div>
-            </div>
-          </section>
-
-          <div className="content-grid">
-            <section className="feed-column">
-              <div className="section-heading"><div><p className="eyebrow">LO QUE SE MUEVE</p><h2>Últimas publicaciones</h2></div><button className="filter-button">Más recientes <ChevronDown size={16} /></button></div>
-
-              <div className="composer" id="composer">
-                <div className="avatar avatar-user">JP</div>
-                <div className="composer-main">
-                  <button className="composer-prompt" onClick={() => alert("La publicación estará disponible cuando se conecte el sistema de cuentas.")}>¿Qué quieres compartir con la comunidad?</button>
-                  <div className="composer-footer">
-                    <div className="composer-tools"><span><Camera size={17} /> Foto</span><span><PlayCircle size={17} /> Vídeo</span></div>
-                    <span className="privacy-chip">Público <ChevronDown size={13} /></span>
-                  </div>
-                </div>
-              </div>
-
-              {posts.map((post) => {
-                const isLiked = liked.includes(post.id);
-                const isSaved = saved.includes(post.id);
-                return (
-                  <article className="post-card" key={post.id}>
-                    <div className="post-header">
-                      <div className="avatar">{post.initials}</div>
-                      <div className="post-author"><strong>{post.name}</strong><span>{post.role} <i>·</i> {post.time}</span></div>
-                      <button className="icon-button post-more" aria-label="Más opciones"><MoreHorizontal size={21} /></button>
-                    </div>
-                    <p className="post-text">{post.text}</p>
-                    <div className="post-tags">{post.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
-                    <img className="post-image" src={post.image} alt={post.imageAlt} />
-                    <div className="post-summary"><span>{post.likes + (isLiked ? 1 : 0)} me gusta</span><span>{post.comments} comentarios</span></div>
-                    <div className="post-actions">
-                      <button className={isLiked ? "action-active" : ""} onClick={() => toggleLike(post.id)}><ThumbsUp size={17} /> Me gusta</button>
-                      <button onClick={() => alert("Los comentarios se habilitarán al conectar las cuentas.")}><MessageCircle size={17} /> Comentar</button>
-                      <button className={isSaved ? "action-active" : ""} onClick={() => toggleSave(post.id)}><Bookmark size={17} /> {isSaved ? "Guardado" : "Guardar"}</button>
-                    </div>
-                  </article>
-                );
-              })}
-            </section>
-
-            <aside className="right-column">
-              <section className="side-card">
-                <div className="side-card-heading"><h3>Tu comunidad</h3><span className="live-dot" /></div>
-                <p className="side-intro">Un espacio compartido para aprender, participar y disfrutar.</p>
-                <div className="community-stat"><div className="stat-icon"><Users size={18} /></div><div><strong>Comunidad abierta</strong><span>Conoce a sus miembros</span></div></div>
-                <div className="community-stat"><div className="stat-icon"><MessageCircle size={18} /></div><div><strong>Conversaciones</strong><span>Ideas y experiencias</span></div></div>
-                <button className="outline-button" onClick={() => setActive("Comunidad")}>Explorar comunidad <span>→</span></button>
-              </section>
-
-              <section className="side-card spaces-card">
-                <div className="side-card-heading"><h3>Espacios destacados</h3><button onClick={() => setActive("Grupos")}>Ver todos</button></div>
-                <div className="featured-space"><div className="space-thumb thumb-forest"><Compass size={19} /></div><div><strong>Caza mayor</strong><span>Jornadas y experiencias</span></div><ChevronDown size={16} className="space-arrow" /></div>
-                <div className="featured-space"><div className="space-thumb thumb-leaf"><Camera size={19} /></div><div><strong>Fotografía y naturaleza</strong><span>Imágenes del campo</span></div><ChevronDown size={16} className="space-arrow" /></div>
-                <div className="featured-space"><div className="space-thumb thumb-sand"><Users size={19} /></div><div><strong>Conversaciones generales</strong><span>El punto de encuentro</span></div><ChevronDown size={16} className="space-arrow" /></div>
-              </section>
-
-              <div className="side-footer">Jabalí Hunters Social <span>·</span> Comunidad y respeto</div>
-            </aside>
-          </div>
-          <footer className="page-footer">JABALÍ HUNTERS SOCIAL <span>·</span> Una comunidad para compartir la pasión por el campo.</footer>
-        </div>
-      </main>
-    </div>
-  );
+export default function App(){
+const [page,setPage]=useState<Page>("Inicio"),[menu,setMenu]=useState(false),[query,setQuery]=useState(""),[panel,setPanel]=useState<"notifications"|"messages"|null>(null),[liked,setLiked]=useState<number[]>([]),[saved,setSaved]=useState<number[]>([]),[following,setFollowing]=useState<string[]>([]),[joined,setJoined]=useState<number[]>([2]),[group,setGroup]=useState<number|null>(null),[article,setArticle]=useState<number|null>(null),[video,setVideo]=useState<number|null>(null),[profileTab,setProfileTab]=useState("Publicaciones"),[toast,setToast]=useState("");
+const say=(s:string)=>{setToast(s);window.setTimeout(()=>setToast(""),2600)};
+const go=(p:Page)=>{setPage(p);setGroup(null);setArticle(null);setVideo(null);setPanel(null);setQuery("");setMenu(false)};
+const toggle=(arr:number[],setter:(v:number[])=>void,id:number)=>setter(arr.includes(id)?arr.filter(x=>x!==id):[...arr,id]);
+const fp=useMemo(()=>people.filter(p=>`${p.name} ${p.town} ${p.interests}`.toLowerCase().includes(query.toLowerCase())),[query]);
+const fg=useMemo(()=>groups.filter(g=>`${g.title} ${g.desc} ${g.kind}`.toLowerCase().includes(query.toLowerCase())),[query]);
+const fa=useMemo(()=>articles.filter(a=>`${a.title} ${a.kind} ${a.excerpt}`.toLowerCase().includes(query.toLowerCase())),[query]);
+const currentTitle=group?groups.find(g=>g.id===group)?.title:article?"Artículo":video?"JH TV":page;
+return <div className="app-shell">
+<aside className={`sidebar ${menu?"sidebar-open":""}`}>
+<div className="brand"><div className="brand-mark">JH</div><div><strong>JABALÍ HUNTERS</strong><span>SOCIAL</span></div><button className="icon-button mobile-close" onClick={()=>setMenu(false)} aria-label="Cerrar menú"><X size={19}/></button></div>
+<div className="sidebar-label">MENÚ PRINCIPAL</div><nav className="main-nav">{nav.map(({label,icon:Icon})=><button key={label} className={`nav-link ${page===label&&!group&&!article&&!video?"active":""}`} onClick={()=>go(label)}><Icon size={19}/><span>{label}</span></button>)}</nav>
+<div className="sidebar-label groups-label">GRUPOS DESTACADOS <button aria-label="Ver grupos" onClick={()=>go("Grupos")}><Plus size={15}/></button></div>{groups.slice(0,3).map((g,i)=><button className="space-link" key={g.id} onClick={()=>{go("Grupos");setGroup(g.id)}}><span className={`space-dot ${["amber","green","blue"][i]}`}/>{g.title}</button>)}
+<div className="sidebar-bottom"><div className="membership-card"><ShieldCheck size={18}/><div><strong>Comunidad JH</strong><span>Un punto de encuentro</span></div></div><button className="profile-mini" onClick={()=>go("Mi perfil")}><div className="avatar avatar-user">JP</div><div className="profile-mini-copy"><strong>Javier Pérez</strong><span>Perfil de demostración</span></div><Settings size={17}/></button></div>
+</aside>
+{menu&&<button className="mobile-scrim" onClick={()=>setMenu(false)} aria-label="Cerrar menú"/>}
+<main className="main-area"><header className="topbar"><div className="topbar-left"><button className="icon-button mobile-menu-button" onClick={()=>setMenu(true)} aria-label="Abrir menú"><Menu size={21}/></button><div className="breadcrumb">Jabalí Hunters <span>/</span> <strong>{currentTitle}</strong></div></div><div className="topbar-actions"><label className="search-box"><Search size={17}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Buscar en la sección..." aria-label="Buscar"/></label><button className="icon-button" aria-label="Mensajes" onClick={()=>setPanel(panel==="messages"?null:"messages")}><Mail size={19}/><i className="toolbar-badge">2</i></button><button className="icon-button notification-button" aria-label="Notificaciones" onClick={()=>setPanel(panel==="notifications"?null:"notifications")}><Bell size={19}/><i/></button><button className="top-avatar" onClick={()=>go("Mi perfil")} aria-label="Mi perfil">JP</button></div></header>
+{panel&&<div className="top-popover"><div className="popover-head"><strong>{panel==="notifications"?"Notificaciones":"Mensajes"}</strong><button className="icon-button" onClick={()=>setPanel(null)} aria-label="Cerrar"><X size={17}/></button></div>{panel==="notifications"?<><Notice icon={<ThumbsUp size={16}/>} title="A Marta Ruiz le gusta tu publicación" detail="Hace 12 minutos · Actividad social"/><Notice icon={<Users size={16}/>} title="Te han invitado a Fotografía y naturaleza" detail="Ayer · Grupos"/><Notice icon={<ShieldCheck size={16}/>} title="Comunicado de la Peña" detail="Información oficial · Importante"/></>:<><Notice initials="MR" title="Marta Ruiz" detail="¡Qué buena fotografía!"/><Notice initials="SL" title="Sergio López" detail="Nos vemos en la próxima salida"/><button className="text-link" onClick={()=>say("La mensajería estará disponible al conectar las cuentas.")}>Abrir bandeja de mensajes</button></>}<div className="demo-caption">Datos ficticios · Vista de demostración</div></div>}
+<div className="page-content"><div className="demo-notice"><span className="demo-dot"/> VISTA DE DEMOSTRACIÓN <span>·</span> Contenido y perfiles ficticios</div>
+<section className="welcome-row"><div><p className="eyebrow">{group?"ESPACIO DE LA COMUNIDAD":article?"BLOG JABALÍ HUNTERS":video?"CONTENIDO AUDIOVISUAL":"EL PUNTO DE ENCUENTRO"}</p><h1>{page==="Inicio"&&!group?"La comunidad, en marcha.":currentTitle}</h1><p className="welcome-subtitle">{group?groups.find(g=>g.id===group)?.desc:article?articles.find(a=>a.id===article)?.excerpt:video?videos.find(v=>v.id===video)?.desc:"Comparte experiencias, descubre historias y conecta con otros apasionados del campo."}</p></div>{page==="Inicio"&&<button className="primary-button" onClick={()=>say("La publicación estará disponible al conectar las cuentas.")}><Plus size={18}/> Crear publicación</button>}</section>
+{page==="Inicio"&&<><section className="hero-card"><div className="hero-copy"><span className="hero-kicker">PEÑA JABALÍ HUNTERS</span><h2>Unidos por el campo.<br/><em>Conectados por la pasión.</em></h2><p>Un espacio para compartir jornadas, conocimientos, fotografías y buenos momentos.</p><button className="hero-link" onClick={()=>go("Comunidad")}>Descubrir la comunidad →</button></div><div className="hero-stats"><div><strong>01</strong><span>Una comunidad</span></div><div><strong>100%</strong><span>Pasión por el campo</span></div></div></section><div className="content-grid"><section><Heading eyebrow="LO QUE SE MUEVE" title={group?"Publicaciones del grupo":"Últimas publicaciones"}/><Composer onAction={()=>say("La publicación estará disponible al conectar las cuentas.")}/>{posts.filter(p=>`${p.name} ${p.text} ${p.topic}`.toLowerCase().includes(query.toLowerCase())).map(p=><Post key={p.id} post={p} liked={liked.includes(p.id)} saved={saved.includes(p.id)} like={()=>toggle(liked,setLiked,p.id)} save={()=>toggle(saved,setSaved,p.id)} comment={()=>say("Los comentarios estarán disponibles al conectar las cuentas.")}/>)}</section><aside className="right-column"><CommunityCard onExplore={()=>go("Comunidad")}/><section className="side-card official-card"><div className="side-card-heading"><h3>Comunicado de la Peña</h3><span className="priority-tag">Importante</span></div><p className="side-intro">Avisos institucionales y comunicaciones oficiales, diferenciados de la actividad social.</p><small className="official-date">Información institucional · Ejemplo</small></section></aside></div></>}
+{page==="Comunidad"&&<section className="section-panel"><Heading eyebrow="PERSONAS DE LA COMUNIDAD" title="Conoce a otros miembros"/><div className="people-grid">{fp.map(p=><article className="person-card" key={p.name}><div className="avatar avatar-large">{p.initials}</div><span className="member-tag"><ShieldCheck size={13}/> Socio de ejemplo</span><h3>{p.name}</h3><p className="person-town">{p.town}</p><p className="person-interests">{p.interests}</p><button className={`outline-button ${following.includes(p.name)?"button-selected":""}`} onClick={()=>setFollowing(v=>v.includes(p.name)?v.filter(x=>x!==p.name):[...v,p.name])}>{following.includes(p.name)?<><Check size={15}/> Siguiendo</>:<><Plus size={15}/> Seguir</>}</button></article>)}</div>{!fp.length&&<Empty text="No hay perfiles que coincidan con tu búsqueda."/>}</section>}
+{page==="Grupos"&&<section className="section-panel">{group?<><button className="back-link" onClick={()=>setGroup(null)}>← Volver a grupos</button><div className="group-detail-hero"><img src={groups.find(g=>g.id===group)!.image} alt=""/><div><span className="category-tag">{groups.find(g=>g.id===group)!.kind}</span><h2>{groups.find(g=>g.id===group)!.title}</h2><p>{groups.find(g=>g.id===group)!.desc}</p><span className="group-members"><Users size={16}/> {groups.find(g=>g.id===group)!.members} miembros de ejemplo</span><button className="primary-button" onClick={()=>toggle(joined,setJoined,group)}>{joined.includes(group)?<><Check size={16}/> Unido al grupo</>:<><Plus size={16}/> Unirme al grupo</>}</button></div></div><div className="editorial-note"><ShieldCheck size={18}/><p><strong>Grupo oficial de demostración.</strong><br/>La creación y administración de grupos corresponde a la Peña. La participación respeta los permisos y la privacidad del grupo.</p></div><h3 className="subsection-title">Actividad reciente</h3><p className="demo-activity">Álvaro Martín · Bienvenidos al espacio. Compartiremos experiencias y novedades relacionadas con esta temática.</p></>:<><Heading eyebrow="ESPACIOS DE PARTICIPACIÓN" title="Grupos de la comunidad"/><div className="groups-grid">{fg.map(g=><article className="group-card" key={g.id}><img src={g.image} alt=""/><div className="group-card-body"><span className="category-tag">{g.kind}</span><h3>{g.title}</h3><p>{g.desc}</p><div className="group-card-foot"><span><Users size={15}/> {g.members} miembros</span><button className="text-link" onClick={()=>setGroup(g.id)}>Ver grupo <ChevronRight size={15}/></button></div></div></article>)}</div>{!fg.length&&<Empty text="No hay grupos que coincidan con tu búsqueda."/>}</>}</section>}
+{page==="JH TV"&&<section className="section-panel">{video?<><button className="back-link" onClick={()=>setVideo(null)}>← Volver a JH TV</button><div className="video-detail"><div className="video-detail-frame"><img src={videos.find(v=>v.id===video)!.image} alt=""/><button className="play-overlay large" onClick={()=>say("El reproductor se conectará cuando se elija la plataforma de vídeo.")}><Play size={30} fill="currentColor"/></button></div><span className="category-tag">{videos.find(v=>v.id===video)!.kind}</span><h2>{videos.find(v=>v.id===video)!.title}</h2><p>{videos.find(v=>v.id===video)!.desc}</p><div className="editorial-note"><Video size={18}/><p>Maqueta de reproductor. La plataforma audiovisual se elegirá antes de activar la reproducción real.</p></div></div></>:<><Heading eyebrow="CANAL AUDIOVISUAL" title="Historias que se viven en el campo"/><div className="video-grid">{videos.map(v=><button className="video-card" key={v.id} onClick={()=>setVideo(v.id)}><div className="video-thumb"><img src={v.image} alt=""/><span className="play-overlay"><Play size={22} fill="currentColor"/></span><span className="duration">{v.duration}</span></div><div className="video-copy"><span className="category-tag">{v.kind}</span><h3>{v.title}</h3><p>{v.desc}</p></div></button>)}</div><div className="editorial-note"><ShieldCheck size={18}/><p><strong>Contenido revisado por la Peña.</strong><br/>Los vídeos enviados por los socios pasarán por revisión antes de su publicación.</p></div></>}</section>}
+{page==="Blog"&&<section className="section-panel">{article?<><button className="back-link" onClick={()=>setArticle(null)}>← Volver al blog</button><article className="article-detail"><img className="article-hero-image" src={articles.find(a=>a.id===article)!.image} alt=""/><span className="category-tag">{articles.find(a=>a.id===article)!.kind}</span><h2>{articles.find(a=>a.id===article)!.title}</h2><p className="article-meta">{articles.find(a=>a.id===article)!.date} · Lectura de ejemplo</p><p className="article-body">{articles.find(a=>a.id===article)!.body}</p><div className="editorial-note"><ShieldCheck size={18}/><p>Artículo de demostración. La publicación editorial real estará reservada a los perfiles autorizados.</p></div></article></>:<><Heading eyebrow="ACTUALIDAD Y CONOCIMIENTO" title="Blog Jabalí Hunters"/><div className="articles-grid">{fa.map(a=><article className="article-card" key={a.id}><img src={a.image} alt=""/><div className="article-copy"><span className="category-tag">{a.kind}</span><h3>{a.title}</h3><p>{a.excerpt}</p><div className="article-meta">{a.date}</div><button className="text-link" onClick={()=>setArticle(a.id)}>Leer artículo <ChevronRight size={15}/></button></div></article>)}</div><div className="editorial-note"><ShieldCheck size={18}/><p><strong>Un espacio editorial.</strong><br/>Los artículos oficiales son publicados por editores y administración principal. Las propuestas de socios pasan por revisión.</p></div></>}</section>}
+{page==="Mi perfil"&&<section className="profile-page"><div className="profile-cover"><span>PERFIL DE DEMOSTRACIÓN</span></div><div className="profile-header"><div className="avatar avatar-profile">JP</div><div className="profile-identity"><h2>Javier Pérez</h2><p>Almansa · Castilla-La Mancha</p><span>Apasionado del campo y la naturaleza</span></div><button className="outline-button edit-profile" onClick={()=>say("La edición del perfil se habilitará al conectar las cuentas.")}><Settings size={15}/> Editar perfil</button></div><div className="profile-stats"><div><strong>12</strong><span>Publicaciones</span></div><div><strong>86</strong><span>Seguidores</span></div><div><strong>54</strong><span>Siguiendo</span></div></div><div className="profile-tabs">{["Publicaciones","Galería","Información"].map(t=><button key={t} className={profileTab===t?"profile-tab active":"profile-tab"} onClick={()=>setProfileTab(t)}>{t==="Galería"&&<Image size={15}/>} {t}</button>)}</div>{profileTab==="Publicaciones"&&posts.slice(0,2).map(p=><Post key={p.id} post={p} liked={liked.includes(p.id)} saved={saved.includes(p.id)} like={()=>toggle(liked,setLiked,p.id)} save={()=>toggle(saved,setSaved,p.id)} comment={()=>say("Los comentarios estarán disponibles al conectar las cuentas.")}/>)}{profileTab==="Galería"&&<div className="gallery-grid">{gallery.map((src,i)=><img key={src} src={src} alt={`Fotografía de ejemplo ${i+1}`}/>)}</div>}{profileTab==="Información"&&<div className="info-card"><h3>Sobre mí</h3><p>Me gusta compartir experiencias, aprender de otros aficionados y disfrutar del entorno natural con respeto.</p><InfoLine label="Localidad" value="Almansa, Castilla-La Mancha"/><InfoLine label="Intereses" value="Caza menor · Naturaleza · Fotografía"/><InfoLine label="En la comunidad desde" value="Septiembre de 2026"/></div>}</section>}
+<footer className="page-footer">JABALÍ HUNTERS SOCIAL <span>·</span> Una comunidad para compartir la pasión por el campo.</footer></div></main>{toast&&<div className="toast-message">{toast}</div>}</div>;
 }
-
-export default App;
+function Heading({eyebrow,title}:{eyebrow:string;title:string}){return <div className="section-heading"><div><p className="eyebrow">{eyebrow}</p><h2>{title}</h2></div></div>}
+function Notice({icon,initials,title,detail}:{icon?:React.ReactNode;initials?:string;title:string;detail:string}){return <div className="notice-item">{initials?<div className="avatar">{initials}</div>:<span className="notice-icon">{icon}</span>}<div><strong>{title}</strong><small>{detail}</small></div></div>}
+function Composer({onAction}:{onAction:()=>void}){return <div className="composer"><div className="avatar avatar-user">JP</div><div className="composer-main"><button className="composer-prompt" onClick={onAction}>¿Qué quieres compartir con la comunidad?</button><div className="composer-footer"><div className="composer-tools"><span><Camera size={17}/> Foto</span><span><Play size={17}/> Vídeo</span></div><span className="privacy-chip">Público</span></div></div></div>}
+function Post({post,liked,saved,like,save,comment}:{post:typeof posts[number];liked:boolean;saved:boolean;like:()=>void;save:()=>void;comment:()=>void}){return <article className="post-card"><div className="post-header"><div className="avatar">{post.initials}</div><div className="post-author"><strong>{post.name}</strong><span>{post.topic} · {post.time}</span></div><button className="icon-button post-more" aria-label="Más opciones"><MoreHorizontal size={21}/></button></div><p className="post-text">{post.text}</p><div className="post-tags">{post.tags.map(t=><span key={t}>#{t.replaceAll(" ","")}</span>)}</div><img className="post-image" src={post.image} alt={post.alt}/><div className="post-summary"><span>{post.likes+(liked?1:0)} me gusta</span><span>{post.comments} comentarios</span></div><div className="post-actions"><button className={liked?"action-active":""} onClick={like}><ThumbsUp size={17}/> Me gusta</button><button onClick={comment}><MessageCircle size={17}/> Comentar</button><button className={saved?"action-active":""} onClick={save}><Bookmark size={17}/> {saved?"Guardado":"Guardar"}</button></div></article>}
+function CommunityCard({onExplore}:{onExplore:()=>void}){return <section className="side-card"><div className="side-card-heading"><h3>Tu comunidad</h3><span className="live-dot"/></div><p className="side-intro">Un espacio compartido para aprender, participar y disfrutar.</p><div className="community-stat"><div className="stat-icon"><Users size={18}/></div><div><strong>Personas</strong><span>Conoce a sus miembros</span></div></div><div className="community-stat"><div className="stat-icon"><MessageCircle size={18}/></div><div><strong>Conversaciones</strong><span>Ideas y experiencias</span></div></div><button className="outline-button" onClick={onExplore}>Explorar comunidad →</button></section>}
+function InfoLine({label,value}:{label:string;value:string}){return <div className="info-line"><span>{label}</span><strong>{value}</strong></div>}
