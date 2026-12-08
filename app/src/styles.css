@@ -74,3 +74,9 @@
   .section-heading h2{font-size:23px}
   .composer-tools span{font-size:13px}
 }
+
+/* Perfiles públicos de miembros: navegación interna desde Comunidad */
+.member-profile-link{display:grid;justify-items:center;width:100%;padding:0;border:0;background:transparent;color:inherit;text-align:center}
+.member-profile-link h3{margin:10px 0 4px;color:#354337;font-family:Georgia,serif;font-size:16px;font-weight:500}
+.member-profile-link:hover h3{color:#63764f;text-decoration:underline;text-underline-offset:3px}
+.member-profile-link:focus-visible{outline:2px solid #9a9b70;outline-offset:4px;border-radius:5px}
