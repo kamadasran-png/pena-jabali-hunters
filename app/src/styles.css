@@ -3,3 +3,74 @@
 @media(max-width:1120px){.content-grid{grid-template-columns:minmax(0,1fr) 255px;gap:17px}.topbar{padding:0 27px}.page-content{padding-left:27px;padding-right:27px}.people-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.groups-grid,.articles-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){.sidebar{width:230px}.main-area{margin-left:230px}.content-grid{grid-template-columns:1fr}.right-column{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-stats{display:none}.groups-grid,.articles-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.sidebar{width:min(290px,84vw);transform:translateX(-105%);transition:transform .22s ease;box-shadow:15px 0 40px #101a1426}.sidebar.sidebar-open{transform:translateX(0)}.mobile-scrim{display:block;position:fixed;inset:0;z-index:15;border:0;background:#101a1466}.main-area{margin-left:0}.topbar{height:60px;padding:0 12px}.topbar-left{display:flex;align-items:center;gap:7px}.mobile-menu-button,.mobile-close{display:grid}.breadcrumb{font-size:10px}.topbar-actions{gap:5px}.search-box{width:34px;padding:0 8px;border-color:transparent;background:transparent}.search-box input{width:0;min-width:0;opacity:0}.topbar-actions .icon-button{width:30px}.top-avatar{width:29px;height:29px}.page-content{padding:17px 14px 22px}.welcome-row{align-items:flex-start;flex-direction:column;margin:19px 0;gap:14px}.welcome-row h1{font-size:31px}.welcome-subtitle{max-width:390px;line-height:1.5}.primary-button{padding:10px 12px}.hero-card{min-height:225px;padding:24px 21px}.hero-copy h2{font-size:27px}.hero-copy p{max-width:290px;line-height:1.55}.content-grid{margin-top:25px}.section-heading h2{font-size:20px}.right-column{grid-template-columns:1fr}.people-grid,.groups-grid,.articles-grid,.video-grid{grid-template-columns:1fr}.person-card{padding:18px}.post-card{padding:14px 13px 0}.post-image{max-height:220px}.composer{padding:12px}.composer-tools{gap:10px}.composer-tools span{font-size:9px}.group-detail-hero{grid-template-columns:1fr;gap:16px}.group-detail-hero>img{height:180px}.profile-header{align-items:flex-start;flex-wrap:wrap;padding:0 14px 15px;gap:12px}.avatar-profile{width:65px;height:65px}.profile-identity{min-width:calc(100% - 85px)}.edit-profile{margin:0 0 0 auto}.profile-stats{gap:22px;padding:14px}.profile-tabs{gap:17px;padding:0 14px}.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.gallery-grid img{height:145px}.info-line{flex-direction:column;gap:5px}.info-line strong{text-align:left}.top-popover{top:55px;right:8px;width:min(330px,calc(100vw - 16px))}.page-footer{line-height:1.7}.toast-message{right:12px;bottom:12px;left:12px;max-width:none}.video-thumb>img{height:190px}}
+
+/* JH SOCIAL — escala tipográfica de legibilidad (referencia: Facebook) */
+.sidebar-label{font-size:12px}
+.brand strong{font-size:13px}
+.brand span{font-size:11px}
+.nav-link{font-size:16px}
+.space-link{font-size:15px}
+.membership-card strong,.profile-mini-copy strong{font-size:14px}
+.membership-card span,.profile-mini-copy span{font-size:13px}
+.breadcrumb{font-size:14px}
+.search-box input{font-size:14px}
+.demo-notice{font-size:12px}
+.eyebrow{font-size:12px}
+.welcome-subtitle{font-size:15px}
+.primary-button{font-size:14px}
+.hero-kicker{font-size:12px}
+.hero-copy p{font-size:15px}
+.hero-link{font-size:14px}
+.hero-stats span{font-size:12px}
+.subtle-label{font-size:13px}
+.composer-prompt{font-size:15px}
+.composer-tools span{font-size:14px}
+.privacy-chip{font-size:12px}
+.post-author strong{font-size:15px}
+.post-author span{font-size:13px}
+.post-text{font-size:16px}
+.post-tags span{font-size:13px}
+.post-summary{font-size:13px}
+.post-actions button{font-size:14px}
+.side-card-heading h3{font-size:18px}
+.side-intro{font-size:15px}
+.community-stat strong{font-size:14px}
+.community-stat span{font-size:13px}
+.outline-button{font-size:14px}
+.priority-tag{font-size:12px}
+.official-date{font-size:13px}
+.member-tag{font-size:12px}
+.person-town{font-size:14px}
+.person-interests{font-size:13px}
+.category-tag{font-size:12px}
+.group-card p,.article-card p{font-size:15px}
+.group-card-foot>span{font-size:13px}
+.text-link,.back-link{font-size:14px}
+.group-detail-hero p,.video-detail>p{font-size:15px}
+.group-members{font-size:14px}
+.editorial-note p{font-size:14px}
+.subsection-title{font-size:18px}
+.demo-activity{font-size:15px}
+.duration{font-size:12px}
+.video-copy p{font-size:14px}
+.article-meta{font-size:13px}
+.article-body{font-size:16px}
+.profile-identity p{font-size:14px}
+.profile-identity>span{font-size:13px}
+.profile-stats span{font-size:13px}
+.profile-tab{font-size:14px}
+.info-card>p{font-size:15px}
+.info-line{font-size:14px}
+.popover-head{font-size:15px}
+.notice-category{font-size:12px}
+.notice-item strong{font-size:14px}
+.notice-item small{font-size:13px}
+.demo-caption{font-size:12px}
+.empty-state p{font-size:15px}
+.page-footer{font-size:12px}
+.toast-message{font-size:14px}
+@media(max-width:640px){
+  .breadcrumb{font-size:12px}
+  .section-heading h2{font-size:23px}
+  .composer-tools span{font-size:13px}
+}
