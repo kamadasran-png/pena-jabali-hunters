@@ -1,4 +1,4 @@
-import { useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Bell, Bookmark, Camera, Check, ChevronRight, CirclePlay, Compass, Home, Image, Mail, Menu, MessageCircle, MoreHorizontal, Play, Plus, Search, Settings, ShieldCheck, ThumbsUp, UserRound, Users, Video, X } from "lucide-react";
 
 type Page = "Inicio" | "Comunidad" | "Grupos" | "JH TV" | "Blog" | "Mi perfil" | "Comunicados";
@@ -65,6 +65,9 @@ type ThreadComment = { name: string; initials: string; text: string; replies: Th
 
 function Post({post,liked,saved,following,like,save,onOpenProfile,onHide,onFollow,onUnfollow,onReport,onPending}:{post:FeedPost;liked:boolean;saved:boolean;following?:boolean;like:()=>void;save:()=>void;onOpenProfile?:()=>void;onHide?:()=>void;onFollow?:()=>void;onUnfollow?:()=>void;onReport?:()=>void;onPending?:(action:string)=>void}) {
   const [optionsOpen,setOptionsOpen]=useState(false);
+  const [lightboxIndex,setLightboxIndex]=useState<number|null>(null);
+  const mediaItems:FeedMedia[]=post.media?.length?post.media:(post.image?[{url:post.image,type:"image",name:post.alt||"Fotografía de la publicación"}]:[]);
+  useEffect(()=>{if(lightboxIndex===null)return;const handleKey=(event:KeyboardEvent)=>{if(event.key==="Escape")setLightboxIndex(null);if(event.key==="ArrowRight")setLightboxIndex(index=>index===null?null:(index+1)%mediaItems.length);if(event.key==="ArrowLeft")setLightboxIndex(index=>index===null?null:(index-1+mediaItems.length)%mediaItems.length);};window.addEventListener("keydown",handleKey);return()=>window.removeEventListener("keydown",handleKey);},[lightboxIndex,mediaItems.length]);
   const [commentsOpen,setCommentsOpen]=useState(false);
   const [draftComment,setDraftComment]=useState("");
   const [draftReply,setDraftReply]=useState("");
@@ -136,7 +139,7 @@ function Post({post,liked,saved,following,like,save,onOpenProfile,onHide,onFollo
       </div>
       <p className="post-text">{post.text}</p>
       <div className="post-tags">{post.tags.map(t=><span key={t}>#{t.replaceAll(" ","")}</span>)}</div>
-      {post.media?.length?<div className="post-media-gallery">{post.media.map((item,index)=>item.type==="image"?<img className="post-image" key={`${item.name}-${index}`} src={item.url} alt={item.name}/>:<video className="post-image post-video" key={`${item.name}-${index}`} src={item.url} controls preload="metadata"/> )}</div>:post.image?<img className="post-image" src={post.image} alt={post.alt}/>:null}
+      {mediaItems.length>0&&<div className="post-media-gallery">{mediaItems.map((item,index)=><button type="button" className="post-media-trigger" key={`${item.name}-${index}`} onClick={()=>setLightboxIndex(index)} aria-label={item.type==="image"?"Abrir fotografía en galería":"Abrir vídeo en reproductor"}>{item.type==="image"?<img className="post-image" src={item.url} alt={item.name}/>:<><video className="post-image post-video" src={item.url} preload="metadata" muted/><span className="post-media-play"><Play size={26} fill="currentColor"/></span></>}</button>)}</div>}{lightboxIndex!==null&&mediaItems[lightboxIndex]&&<div className="media-lightbox" role="dialog" aria-modal="true" aria-label="Galería multimedia" onClick={()=>setLightboxIndex(null)}><button type="button" className="lightbox-close" onClick={()=>setLightboxIndex(null)} aria-label="Cerrar galería"><X size={24}/></button><button type="button" className="lightbox-nav lightbox-prev" onClick={event=>{event.stopPropagation();setLightboxIndex(index=>index===null?null:(index-1+mediaItems.length)%mediaItems.length)}} aria-label="Elemento anterior" disabled={mediaItems.length<2}><ChevronRight size={28}/></button><div className="lightbox-content" onClick={event=>event.stopPropagation()}>{mediaItems[lightboxIndex].type==="image"?<img src={mediaItems[lightboxIndex].url} alt={mediaItems[lightboxIndex].name}/>:<video src={mediaItems[lightboxIndex].url} controls autoPlay playsInline/>}<div className="lightbox-caption">{mediaItems[lightboxIndex].name} · {lightboxIndex+1} de {mediaItems.length}</div></div><button type="button" className="lightbox-nav lightbox-next" onClick={event=>{event.stopPropagation();setLightboxIndex(index=>index===null?null:(index+1)%mediaItems.length)}} aria-label="Elemento siguiente" disabled={mediaItems.length<2}><ChevronRight size={28}/></button></div>}
       <div className="post-summary"><span>{post.likes+(liked?1:0)} me gusta</span><span>{commentCount} {commentCount===1?"comentario":"comentarios"}</span></div>
       <div className="post-actions">
         <button className={liked?"action-active":""} onClick={like}><ThumbsUp size={17}/> Me gusta</button>
