@@ -367,16 +367,16 @@ body::before {
 /* Official Peña Jabalí Hunters emblem */
 .brand-logo {
   display: block;
-  width: 43px;
-  height: 43px;
-  flex: 0 0 43px;
+  width: 64px;
+  height: 64px;
+  flex: 0 0 64px;
   object-fit: contain;
   border-radius: 50%;
 }
 .topbar-logo {
   display: inline-block;
-  width: 25px;
-  height: 25px;
+  width: 38px;
+  height: 38px;
   margin-right: 7px;
   vertical-align: middle;
   object-fit: contain;
@@ -388,6 +388,6 @@ body::before {
   gap: 0;
 }
 @media (max-width: 640px) {
-  .brand-logo { width: 39px; height: 39px; flex-basis: 39px; }
-  .topbar-logo { width: 22px; height: 22px; }
+  .brand-logo { width: 56px; height: 56px; flex-basis: 56px; }
+  .topbar-logo { width: 32px; height: 32px; }
 }
