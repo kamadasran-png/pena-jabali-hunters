@@ -305,3 +305,60 @@
 .right-column .featured-item b{font-size:12px;}
 .right-column .featured-item small{font-size:10px;}
 @media(max-width:900px){.right-column .featured-strip{height:100%;}}
+
+
+/* Hunters natural ivory-sage ambient background */
+:root {
+  background: #f4f0e5;
+  --line: #e7e2d4;
+}
+body {
+  background: #f4f0e5;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: -12%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 12% 18%, rgba(220,226,211,.72) 0%, rgba(220,226,211,0) 38%),
+    radial-gradient(ellipse at 88% 76%, rgba(197,190,151,.42) 0%, rgba(197,190,151,0) 42%),
+    radial-gradient(ellipse at 52% 48%, rgba(250,247,237,.82) 0%, rgba(250,247,237,0) 58%),
+    linear-gradient(125deg, #f4f0e5 0%, #ebe7d8 48%, #e2e7d9 100%);
+  background-size: 130% 130%, 140% 140%, 120% 120%, 180% 180%;
+  background-position: 0% 0%, 100% 100%, 50% 50%, 0% 50%;
+  animation: hunters-ambient-drift 38s ease-in-out infinite alternate;
+}
+.app-shell {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+}
+.main-area {
+  background: transparent;
+}
+.topbar {
+  background: rgba(250, 248, 241, .91);
+  border-bottom-color: rgba(120, 128, 103, .16);
+}
+.composer,
+.post-card,
+.side-card,
+.person-card,
+.group-card,
+.article-card,
+.info-card,
+.group-detail-hero,
+.demo-activity {
+  background-color: rgba(255, 253, 247, .94);
+  border-color: rgba(135, 137, 105, .18);
+  box-shadow: 0 8px 26px rgba(72, 76, 51, .045);
+}
+@keyframes hunters-ambient-drift {
+  0% { background-position: 0% 0%, 100% 100%, 50% 50%, 0% 50%; }
+  100% { background-position: 14% 10%, 86% 90%, 54% 46%, 100% 50%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body::before { animation: none; }
+}
