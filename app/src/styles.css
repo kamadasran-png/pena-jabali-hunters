@@ -87,3 +87,14 @@
 .post-author-link{color:#354337;font-size:15px;font-weight:700}
 .post-profile-link:hover .avatar,.post-author-link:hover{color:#63764f}
 .post-profile-link:focus-visible,.post-author-link:focus-visible{outline:2px solid #9a9b70;outline-offset:3px;border-radius:4px}
+
+/* Menú contextual de publicaciones */
+.post-menu-wrap{position:relative;display:flex;align-items:center;margin-left:auto}
+.post-options-menu{position:absolute;z-index:45;top:calc(100% + 7px);right:0;width:235px;padding:6px;border:1px solid #e4e9e1;border-radius:7px;background:#fff;box-shadow:0 12px 32px #18251b24}
+.post-options-menu button{display:block;width:100%;padding:11px 12px;border:0;border-radius:4px;background:transparent;color:#455246;text-align:left;font-size:14px;line-height:1.35}
+.post-options-menu button:hover,.post-options-menu button:focus-visible{background:#f1f4ee;outline:none}
+.post-options-menu button.menu-danger{color:#a14d43}
+.post-options-menu button.menu-danger:hover{background:#fbf0ee}
+.post-menu-dismiss{position:fixed;z-index:40;inset:0;width:100vw;height:100vh;padding:0;border:0;background:transparent;cursor:default}
+.post-options-menu{z-index:45}
+@media(max-width:640px){.post-options-menu{width:min(245px,calc(100vw - 42px));right:0}.post-options-menu button{padding:12px;font-size:15px}}
