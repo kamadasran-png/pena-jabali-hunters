@@ -154,3 +154,15 @@
 .hidden-post-row small{color:#879183;font-size:11px}
 .hidden-post-row .outline-button{flex-shrink:0;white-space:nowrap}
 @media(max-width:640px){.hidden-post-row{align-items:flex-start;flex-direction:column}.hidden-post-row .outline-button{width:100%}.activity-link{padding:13px}}
+
+.composer-form{display:flex;flex-direction:column;gap:12px;padding:12px 14px;border:1px solid #e4e9e2;border-radius:12px;background:#fbfcfa}
+.composer-form textarea{width:100%;resize:vertical;min-height:100px;border:0;outline:0;background:transparent;color:#344d38;font:inherit;font-size:14px;line-height:1.55}
+.composer-form-footer{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.composer-form-footer select{max-width:48%;padding:8px 10px;border:1px solid #e0e6dc;border-radius:8px;background:#fff;color:#52634f;font:inherit;font-size:12px}
+.composer-form-footer>div{display:flex;gap:8px}
+.composer-cancel,.composer-submit{padding:8px 13px;border:0;border-radius:18px;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.composer-cancel{background:#edf0eb;color:#65715f}
+.composer-submit{background:#344d38;color:#fff}
+.composer-submit:disabled{opacity:.45;cursor:not-allowed}
+.composer-form small{color:#879183;font-size:11px;line-height:1.4}
+@media(max-width:640px){.composer-form-footer{align-items:stretch;flex-direction:column}.composer-form-footer select{max-width:none}.composer-form-footer>div{justify-content:flex-end}}
