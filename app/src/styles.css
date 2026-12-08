@@ -98,3 +98,22 @@
 .post-menu-dismiss{position:fixed;z-index:40;inset:0;width:100vw;height:100vh;padding:0;border:0;background:transparent;cursor:default}
 .post-options-menu{z-index:45}
 @media(max-width:640px){.post-options-menu{width:min(245px,calc(100vw - 42px));right:0}.post-options-menu button{padding:12px;font-size:15px}}
+
+/* Comentarios desplegables en las publicaciones */
+.post-comments{padding:15px 0 16px;border-top:1px solid #edf0eb}
+.comments-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px;color:#405142;font-size:15px;font-weight:700}
+.comments-heading span{color:#9aa196;font-size:11px;font-weight:500}
+.comment-item{display:flex;align-items:flex-start;gap:9px;margin:11px 0}
+.comment-avatar{flex:0 0 32px;width:32px;height:32px;font-size:11px}
+.comment-bubble{min-width:0;padding:9px 12px;border-radius:12px;background:#f3f5f1}
+.comment-bubble strong{display:block;margin-bottom:4px;color:#405142;font-size:13px}
+.comment-bubble p{margin:0;color:#586457;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+.comment-tools{display:flex;gap:13px;margin-top:7px;color:#899187;font-size:11px}
+.comment-tools button{padding:0;border:0;background:transparent;color:#63764f;font-size:11px;font-weight:700}
+.comment-composer{display:flex;align-items:center;gap:9px;margin-top:14px}
+.comment-input-wrap{display:flex;flex:1;min-width:0;gap:7px;padding:5px 7px 5px 12px;border:1px solid #e5eae2;border-radius:22px;background:#fafbf9}
+.comment-input-wrap input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:#405142;font:inherit;font-size:14px}
+.comment-input-wrap button{padding:7px 11px;border:0;border-radius:16px;background:#344d38;color:white;font-size:12px;font-weight:700}
+.comment-input-wrap button:disabled{opacity:.45;cursor:not-allowed}
+.comments-demo-note{margin:10px 0 0 41px;color:#a0a79d;font-size:11px;line-height:1.4}
+@media(max-width:640px){.post-comments{padding:13px 0}.comments-heading{font-size:15px}.comment-bubble p{font-size:14px}.comment-input-wrap input{font-size:14px}.comment-input-wrap button{padding:8px 10px}.comments-demo-note{font-size:10px}}
