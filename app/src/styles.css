@@ -166,3 +166,23 @@
 .composer-submit:disabled{opacity:.45;cursor:not-allowed}
 .composer-form small{color:#879183;font-size:11px;line-height:1.4}
 @media(max-width:640px){.composer-form-footer{align-items:stretch;flex-direction:column}.composer-form-footer select{max-width:none}.composer-form-footer>div{justify-content:flex-end}}
+
+.community-stat-button{width:100%;border:0;border-bottom:1px solid #edf0eb;background:transparent;text-align:left;cursor:pointer;color:inherit}
+.community-stat-button>div:nth-child(2){flex:1}
+.community-stat-button:hover{background:#f8faf7}
+.official-card-button{display:block;width:100%;padding:0;border:0;background:transparent;text-align:left;cursor:pointer;color:inherit}
+.official-card-button:hover h3{color:#526b45}
+.section-description{max-width:760px;color:#788575;line-height:1.6;margin:0 0 18px}
+.announcement-admin{display:flex;justify-content:flex-end;margin:18px 0}
+.announcement-form{display:flex;flex-direction:column;gap:9px;padding:18px;margin:0 0 18px;border:1px solid #e4e9e2;border-radius:12px;background:#fbfcfa}
+.announcement-form label{font-size:12px;font-weight:700;color:#52634f}
+.announcement-form input,.announcement-form textarea{width:100%;padding:11px 12px;border:1px solid #e0e6dc;border-radius:8px;background:#fff;color:#344d38;font:inherit;font-size:13px}
+.announcement-form textarea{resize:vertical;line-height:1.5}
+.announcement-form .primary-button{align-self:flex-end}
+.announcements-list{display:grid;gap:14px}
+.announcement-card{padding:20px;border:1px solid #e7ebe4;border-radius:12px;background:#fff}
+.announcement-card h3{margin:12px 0 8px;font-family:Georgia,serif;font-size:21px;font-weight:500;color:#344d38}
+.announcement-card p{margin:0;color:#697565;font-size:14px;line-height:1.65;white-space:pre-wrap}
+.announcement-card-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding-top:12px;border-top:1px solid #edf0eb}
+.announcement-card-foot small{color:#879183;font-size:11px}
+@media(max-width:640px){.announcement-card{padding:15px}.announcement-card h3{font-size:19px}.announcement-card-foot{align-items:flex-start;flex-direction:column}}
