@@ -68,10 +68,10 @@ function Post({post,liked,saved,following,like,save,onOpenProfile,onHide,onUnfol
   const [draftReply,setDraftReply]=useState("");
   const [replyingTo,setReplyingTo]=useState<{commentIndex:number;replyIndex:number|null}|null>(null);
   const [likedCommentItems,setLikedCommentItems]=useState<string[]>([]);
-  const [localComments,setLocalComments]=useState<ThreadComment[]>([
+  const [localComments,setLocalComments]=useState<ThreadComment[]>(post.id<=3?[
     {name:"Marta Ruiz",initials:"MR",text:"¡Qué buen momento de campo! Gracias por compartirlo.",replies:[]},
     {name:"Sergio López",initials:"SL",text:"Una jornada así siempre merece la pena.",replies:[]}
-  ]);
+  ]:[]);
   const ownPost=post.name==="Javier Pérez";
   const pending=(action:string)=>onPending?.(action);
   const copyLink=()=>{
@@ -81,6 +81,7 @@ function Post({post,liked,saved,following,like,save,onOpenProfile,onHide,onUnfol
     } else pending("Este navegador no permite copiar el enlace automáticamente");
     setOptionsOpen(false);
   };
+  const commentCount=localComments.reduce((total,comment)=>total+1+comment.replies.length+comment.replies.reduce((nestedTotal,reply)=>nestedTotal+reply.replies.length,0),0);
   const toggleCommentLike=(key:string)=>setLikedCommentItems(v=>v.includes(key)?v.filter(k=>k!==key):[...v,key]);
   const submitReply=(e:React.FormEvent<HTMLFormElement>)=>{
     e.preventDefault();
@@ -133,7 +134,7 @@ function Post({post,liked,saved,following,like,save,onOpenProfile,onHide,onUnfol
       <p className="post-text">{post.text}</p>
       <div className="post-tags">{post.tags.map(t=><span key={t}>#{t.replaceAll(" ","")}</span>)}</div>
       <img className="post-image" src={post.image} alt={post.alt}/>
-      <div className="post-summary"><span>{post.likes+(liked?1:0)} me gusta</span><span>{post.comments} comentarios</span></div>
+      <div className="post-summary"><span>{post.likes+(liked?1:0)} me gusta</span><span>{commentCount} {commentCount===1?"comentario":"comentarios"}</span></div>
       <div className="post-actions">
         <button className={liked?"action-active":""} onClick={like}><ThumbsUp size={17}/> Me gusta</button>
         <button onClick={()=>setCommentsOpen(v=>!v)} aria-expanded={commentsOpen}><MessageCircle size={17}/> {commentsOpen?"Ocultar comentarios":"Comentar"}</button>
