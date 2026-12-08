@@ -128,3 +128,11 @@
 @media(max-width:640px){.comment-reply,.reply-composer{margin-left:27px}}
 
 .comment-tools button.comment-like-active{color:#344d38;font-weight:800}
+
+.reply-thread{margin:8px 0 0 28px}
+.comment-reply-level3{margin:8px 0 0 28px}
+.reply-target{margin:0 0 5px!important;color:#788575!important;font-size:11px!important}
+.reply-target b,.reply-target-label b{color:#526b45}
+.reply-target-label{flex-basis:100%;padding:2px 3px 0;color:#7e8979;font-size:11px}
+.reply-composer{flex-wrap:wrap;align-items:center}
+@media(max-width:640px){.reply-thread{margin-left:18px}.comment-reply-level3{margin-left:18px}.reply-target-label{font-size:10px}}
