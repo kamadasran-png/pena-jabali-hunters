@@ -276,3 +276,11 @@
 .composer-description-label{margin-bottom:-7px}
 .post-media-title{margin:12px 0 5px;color:#354337;font-family:Georgia,serif;font-size:20px;font-weight:600;line-height:1.35}
 @media(max-width:640px){.post-media-title{font-size:18px}}
+
+
+/* Transparencia: identificación voluntaria de contenido generado con IA */
+.ai-disclosure-toggle{display:flex;align-items:flex-start;gap:9px;padding:10px 12px;border:1px solid #e5e9e2;border-radius:8px;background:#f7f8f5;color:#566653;font-size:12px;line-height:1.45;cursor:pointer}
+.ai-disclosure-toggle input{width:15px;height:15px;flex:0 0 15px;margin:1px 0 0;accent-color:#344d38}
+.ai-disclosure-toggle svg{flex:0 0 auto;color:#788b60}
+.ai-disclosure{display:inline-flex;align-items:center;gap:5px;margin:4px 0 8px;padding:5px 9px;border-radius:15px;background:#f0f3eb;color:#596d4c;font-size:11px;font-weight:700}
+.ai-disclosure svg{flex:0 0 auto}
