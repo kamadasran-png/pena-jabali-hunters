@@ -265,3 +265,14 @@
  .lightbox-close{top:12px;right:12px;width:40px;height:40px}
  .lightbox-caption{font-size:11px}
 }
+
+
+/* Editor de vídeos: título y descripción obligatorios */
+.video-title-field{display:flex;flex-direction:column;gap:7px}
+.video-title-field label,.composer-description-label{color:#52634f;font-size:13px;font-weight:700}
+.video-title-field label span{margin-left:6px;color:#a06b38;font-size:11px;font-weight:600}
+.video-title-field input{width:100%;padding:11px 12px;border:1px solid #e0e6dc;border-radius:8px;background:#fff;color:#344d38;font:inherit;font-size:14px}
+.video-title-field input:focus{outline:2px solid #a7b58d;outline-offset:1px}
+.composer-description-label{margin-bottom:-7px}
+.post-media-title{margin:12px 0 5px;color:#354337;font-family:Georgia,serif;font-size:20px;font-weight:600;line-height:1.35}
+@media(max-width:640px){.post-media-title{font-size:18px}}
