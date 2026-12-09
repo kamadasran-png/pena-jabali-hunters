@@ -706,3 +706,78 @@ button, input, textarea, select {
   .community-stat span{font-size:14px}
   .profile-tab svg{display:none}
 }
+
+/* Muro como centro de actividad: controles compactos en móvil */
+.mobile-feed-toolbar{display:none}
+@media(max-width:640px){
+  .topbar{padding-bottom:7px}
+  .topbar-brand{gap:10px}
+  .topbar-logo{width:46px;height:46px;flex:0 0 46px}
+  .topbar-brand span{display:inline;font-size:11px;letter-spacing:1.2px}
+  .feed-create-row{display:none}
+  .mobile-feed-toolbar{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    gap:10px;
+    align-items:end;
+    margin:10px 0 14px;
+  }
+  .mobile-create-button,.mobile-filter-button{
+    width:100%;
+    min-height:46px;
+    justify-content:center;
+    padding:10px 9px;
+    border-radius:7px;
+    font-size:15px;
+  }
+  .mobile-filter-wrap{position:relative;min-width:0}
+  .mobile-filter-label{
+    display:block;
+    margin:0 0 5px 3px;
+    color:#778174;
+    font-size:13px;
+    font-weight:700;
+  }
+  .mobile-filter-button{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    border:1px solid #dfe5dc;
+    color:#405642;
+    background:#fff;
+    font-weight:650;
+  }
+  .mobile-filter-button svg{transform:rotate(90deg);transition:transform .15s ease}
+  .mobile-filter-button.is-open svg{transform:rotate(-90deg)}
+  .mobile-filter-menu{
+    position:absolute;
+    top:calc(100% + 6px);
+    right:0;
+    z-index:35;
+    width:100%;
+    min-width:150px;
+    padding:5px;
+    border:1px solid #e1e7de;
+    border-radius:8px;
+    background:#fff;
+    box-shadow:0 12px 30px #18251b20;
+  }
+  .mobile-filter-menu button{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    width:100%;
+    min-height:42px;
+    padding:9px 11px;
+    border:0;
+    border-radius:5px;
+    color:#536250;
+    background:transparent;
+    text-align:left;
+    font-size:15px;
+  }
+  .mobile-filter-menu button.active{color:#fff;background:#344d38}
+  .feed-filters{display:none}
+  .content-grid{margin-top:0}
+  .page-content{padding-top:10px}
+}
