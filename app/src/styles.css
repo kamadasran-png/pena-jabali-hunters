@@ -887,3 +887,82 @@ button, input, textarea, select {
   }
   .mobile-filter-button span{overflow:hidden;text-overflow:ellipsis}
 }
+
+/* Directorio de Comunidad: búsqueda, filtros y contacto */
+.people-tools{
+  display:grid;
+  grid-template-columns:minmax(220px,1fr) minmax(170px,220px) minmax(170px,220px);
+  gap:10px;
+  margin:16px 0 18px;
+}
+.people-search{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  min-width:0;
+  min-height:44px;
+  padding:0 12px;
+  border:1px solid #e4e9e1;
+  border-radius:6px;
+  background:#fff;
+  color:#849080;
+}
+.people-search input{
+  width:100%;
+  min-width:0;
+  border:0;
+  outline:0;
+  background:transparent;
+  color:#354337;
+  font:inherit;
+  font-size:14px;
+}
+.people-tools select{
+  min-width:0;
+  min-height:44px;
+  padding:0 11px;
+  border:1px solid #e4e9e1;
+  border-radius:6px;
+  background:#fff;
+  color:#52604f;
+  font-size:14px;
+}
+.people-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.person-card{padding:20px 16px}
+.person-card h3,.member-profile-link h3{font-size:18px}
+.person-town{font-size:14px}
+.person-interests{font-size:13px;line-height:1.45;min-height:38px}
+.member-tag{font-size:11px}
+.person-actions,.member-profile-actions{display:flex;gap:8px;align-items:center}
+.person-actions{margin-top:14px}
+.person-actions .outline-button,.person-actions .contact-button{flex:1;min-width:0;margin:0;padding:10px 8px;justify-content:center;font-size:13px}
+.contact-button{min-height:40px}
+.member-profile-actions{flex-wrap:wrap}
+.member-profile-actions .edit-profile{margin:15px 0 0}
+.member-profile-actions>.primary-button{margin-top:15px;min-height:42px}
+.contact-demo-note{
+  margin:10px 0;
+  padding:12px;
+  border-radius:6px;
+  background:#f4f6f0;
+  color:#687464;
+  font-size:13px;
+  line-height:1.5;
+}
+@media(max-width:900px){
+  .people-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .people-tools{grid-template-columns:1fr 1fr}
+  .people-search{grid-column:1/-1}
+}
+@media(max-width:640px){
+  .people-tools{grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
+  .people-search{grid-column:1/-1;min-height:46px}
+  .people-tools select{font-size:14px;min-height:44px}
+  .people-grid{grid-template-columns:1fr;gap:12px}
+  .person-card{padding:18px 16px}
+  .person-actions .outline-button,.person-actions .contact-button{min-height:44px;font-size:14px}
+  .profile-header{flex-wrap:wrap}
+  .member-profile-actions{width:100%;margin-left:0}
+  .member-profile-actions .edit-profile,.member-profile-actions>.primary-button{flex:1;justify-content:center}
+  .top-popover{right:12px;left:12px;width:auto;max-width:none}
+}
