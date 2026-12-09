@@ -781,3 +781,50 @@ button, input, textarea, select {
   .content-grid{margin-top:0}
   .page-content{padding-top:10px}
 }
+
+/* Corrección final de cabecera y controles móviles */
+@media(max-width:760px){
+  .topbar-brand{
+    display:flex!important;
+    align-items:center;
+    justify-content:flex-start;
+    gap:10px;
+    min-width:0;
+    height:50px;
+    visibility:visible!important;
+    opacity:1!important;
+  }
+  .topbar-brand .topbar-logo{
+    display:block!important;
+    visibility:visible!important;
+    width:48px!important;
+    height:48px!important;
+    min-width:48px;
+    flex:0 0 48px;
+    margin:0!important;
+    object-fit:contain!important;
+    opacity:1!important;
+  }
+  .topbar-brand span{
+    display:inline!important;
+    color:#344d38!important;
+    font-size:12px!important;
+    font-weight:800;
+    letter-spacing:1.2px;
+    white-space:nowrap;
+  }
+}
+@media(max-width:640px){
+  .mobile-feed-toolbar{
+    margin:12px 0 14px;
+    align-items:stretch;
+  }
+  .mobile-filter-wrap{align-self:stretch}
+  .mobile-filter-button{
+    min-height:46px;
+    padding:10px 8px;
+    font-size:14px;
+    white-space:nowrap;
+  }
+  .mobile-filter-button span{overflow:hidden;text-overflow:ellipsis}
+}
