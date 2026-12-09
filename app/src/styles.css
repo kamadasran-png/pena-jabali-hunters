@@ -630,3 +630,79 @@ button, input, textarea, select {
   .lightbox-content { max-width: calc(100vw - 76px); }
   .lightbox-content video { width: calc(100vw - 76px); }
 }
+
+
+/* Ajustes de legibilidad y encaje en móvil */
+@media(max-width:640px){
+  .feed-filters{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:7px;
+    width:100%;
+    padding:0 0 3px;
+  }
+  .feed-filters button{
+    min-width:0;
+    width:100%;
+    min-height:42px;
+    padding:9px 5px;
+    font-size:14px;
+    white-space:normal;
+    line-height:1.2;
+  }
+  .profile-tabs{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:0 8px;
+    padding:0 12px;
+    overflow:visible;
+  }
+  .profile-tab{
+    justify-content:center;
+    min-width:0;
+    min-height:44px;
+    padding:10px 4px;
+    font-size:15px;
+    white-space:normal;
+    text-align:center;
+  }
+  .profile-header{
+    gap:10px;
+  }
+  .edit-profile{
+    flex:1 1 100%;
+    width:100%;
+    min-height:44px;
+    justify-content:center;
+    margin:4px 0 0;
+    font-size:15px;
+  }
+  .profile-identity h2{font-size:25px}
+  .profile-identity p{font-size:15px}
+  .profile-identity>span{font-size:14px;line-height:1.45}
+  .profile-stats span{font-size:14px}
+  .profile-stats strong{font-size:21px}
+  .post-actions{gap:4px}
+  .post-actions button{
+    justify-content:center;
+    flex:1 1 0;
+    min-width:0;
+    min-height:44px;
+    padding:7px 3px;
+    font-size:14px;
+    white-space:normal;
+  }
+  .post-actions button svg{width:18px;height:18px;flex:0 0 auto}
+  .section-heading h2{font-size:24px}
+  .post-text{font-size:17px;line-height:1.65}
+  .post-author strong{font-size:16px}
+  .post-author span{font-size:14px}
+  .post-summary{font-size:14px}
+  .composer-prompt{font-size:16px}
+  .composer-tools span{font-size:14px}
+  .outline-button,.primary-button,.text-link,.back-link{font-size:15px}
+  .side-intro,.group-card p,.article-card p,.video-copy p,.info-card>p{font-size:16px;line-height:1.6}
+  .community-stat strong{font-size:15px}
+  .community-stat span{font-size:14px}
+  .profile-tab svg{display:none}
+}
