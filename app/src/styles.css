@@ -966,3 +966,140 @@ button, input, textarea, select {
   .member-profile-actions .edit-profile,.member-profile-actions>.primary-button{flex:1;justify-content:center}
   .top-popover{right:12px;left:12px;width:auto;max-width:none}
 }
+
+/* Panel de contacto integrado: reserva espacio en escritorio y se adapta a móvil */
+.top-popover.messages-drawer{
+  position:fixed;
+  top:78px;
+  right:22px;
+  bottom:22px;
+  width:360px;
+  max-height:none;
+  display:flex;
+  flex-direction:column;
+  overflow:auto;
+  padding:18px;
+  border-radius:10px;
+}
+.has-message-panel .page-content{
+  padding-right:400px;
+  transition:padding-right .18s ease;
+}
+.messages-drawer .popover-head{
+  flex:0 0 auto;
+  padding-bottom:14px;
+  font-size:15px;
+}
+.conversation-profile{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  padding:16px 0;
+  border-bottom:1px solid #edf0ea;
+}
+.conversation-profile>.avatar{width:46px;height:46px;flex:0 0 46px;font-size:14px}
+.conversation-profile>div:nth-child(2){display:grid;gap:4px;min-width:0;flex:1}
+.conversation-profile strong{color:#354337;font-size:15px}
+.conversation-profile span{color:#8b9587;font-size:12px;line-height:1.4}
+.conversation-back{
+  padding:7px 9px;
+  border:1px solid #e4e9e1;
+  border-radius:5px;
+  background:#fff;
+  color:#596b54;
+  font-size:12px;
+}
+.conversation-demo{
+  display:flex;
+  flex:1 1 auto;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:14px;
+  min-height:180px;
+  padding:18px 0;
+}
+.conversation-date{
+  align-self:center;
+  color:#a0a89b;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.8px;
+}
+.conversation-bubble{
+  max-width:90%;
+  padding:12px 14px;
+  border-radius:4px 12px 12px 12px;
+  background:#f1f4ed;
+  color:#687464;
+  font-size:14px;
+  line-height:1.5;
+}
+.conversation-system{
+  align-self:center;
+  max-width:95%;
+  padding:10px 12px;
+  border:1px dashed #dfe5dc;
+  border-radius:7px;
+  color:#8a9485;
+  font-size:12px;
+  line-height:1.5;
+  text-align:center;
+}
+.conversation-compose{
+  display:grid;
+  gap:8px;
+  padding-top:14px;
+  border-top:1px solid #edf0ea;
+}
+.conversation-compose textarea{
+  width:100%;
+  resize:none;
+  padding:11px;
+  border:1px solid #e4e9e1;
+  border-radius:6px;
+  background:#f8f9f6;
+  color:#8b9587;
+  font:inherit;
+  font-size:13px;
+}
+.conversation-compose button{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  min-height:42px;
+  border:0;
+  border-radius:6px;
+  background:#dfe5dc;
+  color:#7f897b;
+  font-size:14px;
+  font-weight:700;
+  cursor:not-allowed;
+}
+@media(max-width:900px) and (min-width:641px){
+  .has-message-panel .page-content{padding-right:380px}
+  .top-popover.messages-drawer{right:14px;width:340px}
+}
+@media(max-width:640px){
+  .has-message-panel .page-content{padding-right:0}
+  .top-popover.messages-drawer{
+    top:64px;
+    left:10px;
+    right:10px;
+    bottom:10px;
+    width:auto;
+    max-height:none;
+    padding:17px;
+    border-radius:13px;
+    overflow-y:auto;
+    z-index:65;
+  }
+  .conversation-profile{gap:10px}
+  .conversation-profile strong{font-size:17px}
+  .conversation-profile span{font-size:13px}
+  .conversation-demo{min-height:220px}
+  .conversation-bubble{font-size:15px}
+  .conversation-system{font-size:13px}
+  .conversation-compose textarea{font-size:15px;min-height:66px}
+  .conversation-compose button{min-height:46px;font-size:15px}
+}
