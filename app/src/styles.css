@@ -1826,3 +1826,24 @@ button, input, textarea, select {
 .member-public-post>p{color:#596653;font-size:13px;line-height:1.6}
 .member-public-post-image{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:6px}
 @media(max-width:640px){.member-public-gallery,.member-public-posts{padding:11px}.member-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.member-gallery-photo span{font-size:11px}.member-gallery-lightbox{grid-template-columns:34px minmax(0,1fr) 34px;gap:5px;padding-left:7px;padding-right:7px}}
+
+
+/* Privacidad y control de contenido — demo APP 2.1.4 */
+.privacy-settings{display:grid;gap:14px;margin-top:18px}
+.privacy-card-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.privacy-card-heading h3{margin:0 0 6px}
+.privacy-card-heading p,.privacy-settings .info-card>p{margin:0 0 13px;color:#778274;font-size:13px;line-height:1.55}
+.privacy-status{flex:0 0 auto;padding:6px 10px;border-radius:20px;background:#edf2e9;color:#435b3e;font-size:11px;font-weight:700}
+.privacy-field{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:12px 0;color:#465544;font-size:13px;font-weight:650}
+.privacy-field select,.privacy-inline-field select,.post-audience-editor select{max-width:250px;min-width:170px;padding:9px 11px;border:1px solid #dfe6dc;border-radius:8px;background:#fff;color:#40523e;font:inherit;font-size:12px}
+.privacy-check-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:15px;padding-top:14px;border-top:1px solid #edf0eb}
+.privacy-check-list label{display:flex;align-items:center;gap:9px;color:#566352;font-size:13px;line-height:1.4}
+.privacy-check-list input{width:16px;height:16px;accent-color:#344d38}
+.privacy-demo-note{display:block;color:#8a9486;font-size:11px;line-height:1.5}
+.privacy-empty{padding:12px;border-radius:7px;background:#f7f8f5;color:#879183;font-size:12px}
+.blocked-member-list{display:grid;gap:8px}
+.blocked-member-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid #edf0eb;color:#40523e;font-size:13px}
+.privacy-inline-field{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:12px;color:#65715f;font-size:12px}
+.post-audience-editor{display:grid;gap:7px;padding:10px 12px;color:#65715f;font-size:12px;font-weight:650}
+.post-audience-editor select{width:100%;max-width:none}
+@media(max-width:640px){.privacy-check-list{grid-template-columns:1fr}.privacy-field{align-items:flex-start;flex-direction:column}.privacy-field select,.privacy-inline-field select{width:100%;max-width:none}.privacy-card-heading{flex-direction:column}.blocked-member-row{align-items:flex-start}.privacy-inline-field{align-items:flex-start;flex-direction:column}}
