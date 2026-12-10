@@ -1800,3 +1800,29 @@ button, input, textarea, select {
   .gallery-viewer-nav{width:34px;height:40px}
   .gallery-viewer-nav svg{width:22px;height:22px}
 }
+
+
+/* Galerías públicas individuales de los socios */
+.member-profile-tabs{display:flex;gap:7px;padding:0 0 14px;margin-top:18px;border-bottom:1px solid #e8ece5;overflow-x:auto}
+.member-profile-tabs .profile-tab{flex:0 0 auto}
+.member-public-gallery,.member-public-posts{padding:16px;margin-top:14px;border:1px solid #e9ece6;border-radius:7px;background:#fff}
+.member-gallery-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:13px;border-bottom:1px solid #eff1ed}
+.member-gallery-heading h3{margin:0 0 5px;color:#354337;font-family:Georgia,serif;font-size:18px;font-weight:500}
+.member-gallery-heading p{margin:0;color:#899187;font-size:11px}
+.member-gallery-heading>span{color:#7b8777;font-size:11px;white-space:nowrap}
+.member-gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;padding-top:14px}
+.member-gallery-photo{display:grid;gap:7px;min-width:0;padding:0;overflow:hidden;border:1px solid #edf0ea;border-radius:5px;background:#fff;text-align:left;cursor:pointer}
+.member-gallery-photo img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;transition:transform .2s ease}
+.member-gallery-photo:hover img{transform:scale(1.035)}
+.member-gallery-photo span{padding:0 9px 9px;color:#778174;font-size:10px;line-height:1.4}
+.member-gallery-lightbox{position:fixed;inset:0;z-index:115;display:grid;grid-template-columns:46px minmax(0,1fr) 46px;place-items:center;gap:clamp(8px,2vw,24px);padding:55px 18px 20px;background:#080d0bed}
+.member-gallery-lightbox .gallery-viewer-content{grid-column:2;grid-row:1}
+.member-public-post{padding:14px 0;border-bottom:1px solid #edf0ea}
+.member-public-post:last-child{border-bottom:0}
+.member-public-post-head{display:flex;align-items:center;gap:10px}
+.member-public-post-head>div:last-child{display:grid;gap:3px}
+.member-public-post-head strong{color:#354337;font-size:13px}
+.member-public-post-head span{color:#899187;font-size:10px}
+.member-public-post>p{color:#596653;font-size:13px;line-height:1.6}
+.member-public-post-image{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:6px}
+@media(max-width:640px){.member-public-gallery,.member-public-posts{padding:11px}.member-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.member-gallery-photo span{font-size:11px}.member-gallery-lightbox{grid-template-columns:34px minmax(0,1fr) 34px;gap:5px;padding-left:7px;padding-right:7px}}
