@@ -1495,3 +1495,77 @@ button, input, textarea, select {
   .crop-modal-actions{flex-direction:column-reverse}
   .crop-modal-actions button{width:100%}
 }
+
+
+/* Campos de información personal dentro del editor de perfil */
+.profile-details-editor{
+  display:grid;
+  gap:17px;
+  padding-top:18px;
+  margin-top:18px;
+  border-top:1px solid #edf0ea;
+}
+.profile-details-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+}
+.profile-details-editor input:not([type="checkbox"]),
+.profile-details-editor select{
+  box-sizing:border-box;
+  width:100%;
+  min-height:42px;
+  padding:10px 11px;
+  border:1px solid #e4e9e1;
+  border-radius:5px;
+  outline-color:#78906f;
+  color:#4d594c;
+  background:#fff;
+  font:inherit;
+  font-size:12px;
+}
+.profile-activity-options{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:9px;
+  padding:12px;
+  border:1px solid #e8ece5;
+  border-radius:6px;
+  background:#fff;
+}
+.profile-activity-option{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  min-width:0;
+  color:#596653;
+  font-size:11px;
+  line-height:1.35;
+  cursor:pointer;
+}
+.profile-activity-option input{
+  flex:0 0 auto;
+  width:15px;
+  height:15px;
+  margin:0;
+  accent-color:#36513d;
+}
+.profile-details-editor textarea{
+  box-sizing:border-box;
+  width:100%;
+  min-height:68px;
+  padding:10px 11px;
+  border:1px solid #e4e9e1;
+  border-radius:5px;
+  color:#4d594c;
+  background:#fff;
+  font:inherit;
+  font-size:12px;
+  line-height:1.5;
+}
+@media(max-width:640px){
+  .profile-details-grid{grid-template-columns:1fr}
+  .profile-activity-options{grid-template-columns:1fr}
+  .profile-details-editor input:not([type="checkbox"]),
+  .profile-details-editor select{min-height:44px;font-size:14px}
+}
