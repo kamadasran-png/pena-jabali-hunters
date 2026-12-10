@@ -1775,3 +1775,28 @@ button, input, textarea, select {
   .gallery-viewer{padding:55px 10px 18px}
   .gallery-viewer-close{top:9px;right:10px}
 }
+
+
+/* Navegación tipo carrusel al ampliar una fotografía de la galería */
+.gallery-viewer{grid-template-columns:46px minmax(0,1fr) 46px;gap:clamp(8px,2vw,24px)}
+.gallery-viewer-content{grid-column:2;grid-row:1}
+.gallery-viewer-nav{
+  display:grid;
+  place-items:center;
+  width:46px;
+  height:46px;
+  border:1px solid #ffffff55;
+  border-radius:50%;
+  color:#fff;
+  background:#ffffff18;
+  cursor:pointer;
+}
+.gallery-viewer-nav:disabled{opacity:.35;cursor:default}
+.gallery-viewer-prev{grid-column:1;grid-row:1;transform:rotate(180deg)}
+.gallery-viewer-next{grid-column:3;grid-row:1}
+.gallery-viewer-count{color:#cbd2c8;font-size:11px;letter-spacing:.5px}
+@media(max-width:640px){
+  .gallery-viewer{grid-template-columns:34px minmax(0,1fr) 34px;gap:5px;padding-left:7px;padding-right:7px}
+  .gallery-viewer-nav{width:34px;height:40px}
+  .gallery-viewer-nav svg{width:22px;height:22px}
+}
