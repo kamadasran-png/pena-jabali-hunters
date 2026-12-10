@@ -1103,3 +1103,141 @@ button, input, textarea, select {
   .conversation-compose textarea{font-size:15px;min-height:66px}
   .conversation-compose button{min-height:46px;font-size:15px}
 }
+
+
+/* Ajuste del panel de mensajes: separación real del contenido y controles */
+.has-message-panel .page-content{
+  width:calc(100% - 400px);
+  max-width:none;
+  margin-left:0;
+  margin-right:0;
+  padding-right:42px;
+  transition:width .18s ease;
+}
+.top-popover.messages-drawer{
+  box-sizing:border-box;
+  overflow:hidden;
+}
+.messages-drawer .conversation-profile,
+.messages-drawer .conversation-compose{
+  width:100%;
+  min-width:0;
+  flex:0 0 auto;
+}
+.conversation-profile strong,
+.conversation-profile span,
+.conversation-bubble,
+.conversation-system{
+  overflow-wrap:anywhere;
+  word-break:normal;
+}
+.conversation-demo{
+  min-width:0;
+  overflow-y:auto;
+}
+.conversation-compose{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  align-items:stretch;
+  width:100%;
+  min-width:0;
+}
+.conversation-compose textarea{
+  display:block;
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  min-height:58px;
+  max-width:100%;
+  font-size:13px;
+  line-height:1.45;
+}
+.conversation-compose button{
+  width:100%;
+  min-width:0;
+  min-height:42px;
+}
+@media(max-width:1120px) and (min-width:761px){
+  .has-message-panel .page-content{
+    width:calc(100% - 370px);
+    padding-left:27px;
+    padding-right:27px;
+  }
+  .top-popover.messages-drawer{
+    right:14px;
+    width:330px;
+  }
+}
+@media(max-width:760px){
+  .has-message-panel .page-content{
+    width:100%;
+    max-width:100%;
+    margin:0;
+    padding-right:12px;
+  }
+}
+@media(max-width:640px){
+  .top-popover.messages-drawer{
+    top:64px;
+    left:10px;
+    right:10px;
+    bottom:10px;
+    width:auto;
+    padding:14px;
+    overflow:hidden;
+  }
+  .messages-drawer .popover-head{
+    padding-bottom:10px;
+    font-size:14px;
+  }
+  .conversation-profile{
+    gap:9px;
+    padding:12px 0;
+  }
+  .conversation-profile>.avatar{
+    width:40px;
+    height:40px;
+    flex-basis:40px;
+    font-size:13px;
+  }
+  .conversation-profile strong{font-size:14px}
+  .conversation-profile span{font-size:11px;line-height:1.35}
+  .conversation-back{
+    flex:0 0 auto;
+    padding:7px 9px;
+    font-size:11px;
+    line-height:1.2;
+  }
+  .conversation-demo{
+    min-height:0;
+    padding:14px 0;
+    gap:11px;
+  }
+  .conversation-date{font-size:9px}
+  .conversation-bubble{
+    max-width:100%;
+    padding:10px 12px;
+    font-size:13px;
+    line-height:1.45;
+  }
+  .conversation-system{
+    max-width:100%;
+    padding:9px 10px;
+    font-size:11px;
+    line-height:1.45;
+  }
+  .conversation-compose{
+    gap:7px;
+    padding-top:11px;
+  }
+  .conversation-compose textarea{
+    min-height:56px;
+    padding:10px;
+    font-size:13px;
+  }
+  .conversation-compose button{
+    min-height:42px;
+    font-size:13px;
+  }
+  .demo-caption{font-size:9px}
+}
