@@ -1859,3 +1859,9 @@ button, input, textarea, select {
 .privacy-preview-blocked strong{font-family:Georgia,serif;font-size:19px;font-weight:500}
 .privacy-preview-blocked p{max-width:480px;margin:0;color:#7e897a;font-size:12px;line-height:1.55}
 @media(max-width:640px){.privacy-preview-summary{align-items:flex-start;flex-direction:column}.privacy-preview-summary span{text-align:left}}
+
+/* Selectores explícitos de grupo para la privacidad de publicaciones */
+.post-audience-editor label{display:grid;gap:6px}
+.post-audience-editor button{justify-self:end;padding:8px 12px;border:1px solid #dfe6dc;border-radius:6px;color:#40523e;background:#f5f7f2;font:inherit;font-size:11px;font-weight:700;cursor:pointer}
+.post-audience-editor button:disabled{opacity:.45;cursor:not-allowed}
+.composer-form-footer select:focus,.post-audience-editor select:focus{outline:2px solid #9cad91;outline-offset:1px}
