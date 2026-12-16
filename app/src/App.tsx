@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { Bell, Bookmark, Camera, Check, ChevronRight, CirclePlay, Compass, Home, Image, Mail, Maximize, MessageCircle, MoreHorizontal, Play, Plus, Search, Settings, ShieldCheck, Sparkles, ThumbsUp, UserRound, Users, Video, X } from "lucide-react";
+import { Bell, Bookmark, Camera, Check, ChevronRight, CirclePlay, Clock, Compass, Home, Image, Mail, Maximize, MessageCircle, MoreHorizontal, Play, Plus, Search, Settings, ShieldCheck, Sparkles, ThumbsUp, UserRound, Users, Video, X } from "lucide-react";
 
 type Page = "Inicio" | "Comunidad" | "Grupos" | "JH TV" | "Blog" | "Mi perfil" | "Comunicados";
 type Audience = "public" | "members" | "group";
