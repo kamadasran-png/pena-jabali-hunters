@@ -1,0 +1,38 @@
+name: Build social app
+
+on:
+  push:
+    branches:
+      - feature/app-social-shell
+    paths:
+      - "app/**"
+      - ".github/workflows/app-build.yml"
+  pull_request:
+    paths:
+      - "app/**"
+      - ".github/workflows/app-build.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: app-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+      - name: Setup Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install
+      - name: Type-check and build
+        run: npm run build
