@@ -1868,3 +1868,85 @@ button, input, textarea, select {
 .post-audience-editor button{justify-self:end;padding:8px 12px;border:1px solid #dfe6dc;border-radius:6px;color:#40523e;background:#f5f7f2;font:inherit;font-size:11px;font-weight:700;cursor:pointer}
 .post-audience-editor button:disabled{opacity:.45;cursor:not-allowed}
 .composer-form-footer select:focus,.post-audience-editor select:focus{outline:2px solid #9cad91;outline-offset:1px}
+
+
+/* Mejoras de navegación de grupos y recuperación de publicaciones ocultas */
+.group-members-button {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font: inherit;
+  text-align: left;
+}
+.group-members-button:hover { color: var(--color-accent, #b49a70); }
+.group-members-panel,
+.my-groups-panel {
+  margin: 22px 0;
+  padding: 20px;
+  border: 1px solid var(--border, #e5e2d9);
+  border-radius: 16px;
+  background: var(--surface, #fff);
+}
+.group-members-panel-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+.group-members-panel-heading h3,
+.my-groups-panel h3 { margin: 0 0 5px; }
+.group-members-panel-heading p,
+.my-groups-panel .member-gallery-heading p { margin: 0; color: var(--muted, #777); }
+.group-member-list,
+.my-groups-list { display: grid; gap: 8px; }
+.group-member-row,
+.my-group-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 12px;
+  border: 1px solid var(--border, #e5e2d9);
+  border-radius: 12px;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.group-member-row:hover,
+.my-group-row:hover { background: rgba(180, 154, 112, .09); }
+.group-member-row > span:nth-child(2),
+.my-group-row > span { flex: 1; min-width: 0; display: grid; gap: 3px; }
+.group-member-row small,
+.my-group-row small { color: var(--muted, #777); }
+.my-group-row img { width: 58px; height: 48px; object-fit: cover; border-radius: 8px; }
+.hidden-post-actions { position: relative; flex: 0 0 auto; }
+.hidden-post-menu {
+  position: absolute;
+  z-index: 20;
+  right: 0;
+  top: calc(100% + 6px);
+  min-width: 170px;
+  padding: 5px;
+  border: 1px solid var(--border, #e5e2d9);
+  border-radius: 10px;
+  background: var(--surface, #fff);
+  box-shadow: 0 8px 24px rgba(0,0,0,.12);
+}
+.hidden-post-menu button {
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.hidden-post-menu button:hover { background: rgba(180, 154, 112, .12); }
