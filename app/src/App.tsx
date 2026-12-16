@@ -148,7 +148,7 @@ function Post({post,liked,saved,following,like,save,canInteract,onOpenProfile,on
         </button>
         <div className="post-author">
           <button className="post-author-link" onClick={onOpenProfile}>{post.name}</button>
-          <span>{post.topic} · {post.time}{post.groupId?` · Grupo: ${allGroups.find(item=>item.id===post.groupId)?.title??"Grupo"}`:""}{ownPost?` · ${audienceLabels[post.audience??"public"]}`:""}</span>
+          <span>{post.topic} · {post.time}{post.groupId?` · Grupo: ${availableGroups?.find(item=>item.id===post.groupId)?.title??"Grupo"}`:""}{ownPost?` · ${audienceLabels[post.audience??"public"]}`:""}</span>
         </div>
         {!ownPost&&<button type="button" className={`post-follow-button ${following?"is-following":""}`} onClick={following?onUnfollow:onFollow} aria-label={following?`Dejar de seguir a ${post.name}`:`Seguir a ${post.name}`} disabled={!onFollow&&!onUnfollow}>{following?<><Check size={13}/> Siguiendo</>:<><Plus size={13}/> Seguir</>}</button>}
         <div className="post-menu-wrap">
