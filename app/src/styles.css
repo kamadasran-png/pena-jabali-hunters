@@ -1950,3 +1950,36 @@ button, input, textarea, select {
   cursor: pointer;
 }
 .hidden-post-menu button:hover { background: rgba(180, 154, 112, .12); }
+
+/* Formulario de creación de grupos: jerarquía, legibilidad y adaptación responsive */
+.group-create-panel{margin:20px 0 25px;padding:26px;border:1px solid #e5e8df;border-radius:12px;background:#fff;box-shadow:0 10px 28px rgba(29,48,37,.055)}
+.group-create-heading{padding-bottom:20px;border-bottom:1px solid #edf0e9}
+.group-create-kicker{color:#96977a;font-size:9px;font-weight:800;letter-spacing:1.6px}
+.group-create-heading h3{margin:7px 0 6px;color:#29392d;font-family:Georgia,serif;font-size:25px;font-weight:500}
+.group-create-heading p{margin:0;color:#788276;font-size:12px;line-height:1.65}
+.group-create-fields{display:grid;grid-template-columns:1fr 1fr;gap:19px 22px;padding:22px 0}
+.group-create-field{display:grid;gap:8px;min-width:0}
+.group-create-field-wide{grid-column:1/-1}
+.group-create-field>label,.group-create-privacy legend{color:#39483a;font-size:12px;font-weight:700}
+.group-create-field input,.group-create-field textarea{width:100%;min-width:0;padding:12px 13px;border:1px solid #dfe5dc;border-radius:6px;outline:none;color:#354337;background:#fcfdfb;font:inherit;font-size:12px;line-height:1.55;transition:border-color .18s,box-shadow .18s}
+.group-create-field textarea{resize:vertical;min-height:84px}
+.group-create-field input:focus,.group-create-field textarea:focus{border-color:#87977d;box-shadow:0 0 0 3px rgba(135,151,125,.13)}
+.group-create-field input::placeholder,.group-create-field textarea::placeholder{color:#a0a79d}
+.group-create-field>small{color:#929a90;font-size:10px;line-height:1.5}
+.group-create-privacy{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:12px;min-width:0;padding:0;margin:0;border:0}
+.group-create-privacy legend{margin-bottom:10px}
+.group-privacy-option{display:flex;align-items:flex-start;gap:11px;padding:15px;border:1px solid #e2e7df;border-radius:8px;background:#fbfcfa;cursor:pointer;transition:border-color .18s,background .18s}
+.group-privacy-option.selected{border-color:#82947c;background:#f3f6f0}
+.group-privacy-option input{flex:0 0 auto;margin:3px 0 0;accent-color:#2b4434}
+.group-privacy-copy{display:grid;gap:5px}
+.group-privacy-copy strong{color:#39483a;font-size:12px}
+.group-privacy-copy small{color:#788276;font-size:10px;line-height:1.55}
+.group-create-admin-note{display:flex;align-items:flex-start;gap:12px;padding:14px 15px;border:1px solid #e7e9df;border-radius:7px;color:#66775e;background:#f6f7f1}
+.group-create-admin-note>svg{flex:0 0 auto;margin-top:1px}
+.group-create-admin-note p{display:grid;gap:4px;margin:0}
+.group-create-admin-note strong{color:#455641;font-size:11px}
+.group-create-admin-note span{color:#788276;font-size:10px;line-height:1.55}
+.group-create-footer{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-top:20px;margin-top:18px;border-top:1px solid #edf0e9}
+.group-create-footer .primary-button{min-width:145px;padding:12px 18px}
+.group-create-footnote{display:block;margin-top:12px;color:#929a90;font-size:9px;line-height:1.5}
+@media(max-width:640px){.group-create-panel{padding:18px 15px;margin:17px 0 22px}.group-create-heading h3{font-size:22px}.group-create-fields{grid-template-columns:1fr;gap:16px;padding:18px 0}.group-create-field-wide,.group-create-privacy{grid-column:1}.group-create-privacy{grid-template-columns:1fr;gap:9px}.group-create-footer{align-items:stretch;flex-direction:column-reverse}.group-create-footer .primary-button{width:100%}.group-create-footer .text-link{justify-content:center;padding:8px}}
