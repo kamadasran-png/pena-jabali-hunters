@@ -2004,3 +2004,32 @@ button, input, textarea, select {
 .group-directory-heading .heading{margin:0}
 @media(max-width:760px){.group-create-page{padding-top:3px}.group-create-panel{padding:24px 20px}.group-create-fields{grid-template-columns:1fr;gap:19px}.group-create-field-wide,.group-create-privacy{grid-column:1}.group-create-privacy{grid-template-columns:1fr}.group-privacy-option{min-height:0}.group-directory-heading{align-items:flex-start;flex-direction:column}}
 @media(max-width:480px){.group-create-panel{padding:20px 15px}.group-create-heading h3{font-size:25px}.group-create-fields{padding:20px 0}.group-create-field textarea{min-height:100px}}
+
+/* Mejora de legibilidad general en pantallas móviles */
+@media(max-width:640px){
+  body{font-size:14px}
+  .breadcrumb{font-size:12px}
+  .page-content{font-size:14px}
+  .eyebrow,.demo-notice,.demo-caption{font-size:10px}
+  .welcome-subtitle,.hero-copy p,.side-intro,.group-card p,.article-card p,
+  .post-text,.video-copy p,.article-body,.info-card>p,.group-detail-hero p{font-size:13px;line-height:1.65}
+  .section-heading h2{font-size:22px}
+  .group-card h3,.article-card h3,.video-copy h3{font-size:19px}
+  .group-card-foot>span,.text-link,.back-link,.person-town,.person-interests,
+  .post-author span,.post-summary,.post-actions button,.composer-tools span,
+  .privacy-chip,.official-date,.article-meta,.info-line,.profile-identity p,
+  .profile-identity>span,.profile-stats span,.profile-tab{font-size:11px}
+  .post-author strong,.person-card h3,.side-card-heading h3{font-size:13px}
+  .primary-button,.outline-button,.composer-prompt,.search-box input{font-size:13px}
+  .composer-tools{gap:12px}
+  .group-create-heading p,.group-create-field>small,.group-create-footnote,
+  .group-create-admin-note span,.group-privacy-copy small{font-size:12px;line-height:1.6}
+  .group-create-field>label,.group-create-privacy legend,
+  .group-privacy-copy strong,.group-create-admin-note strong{font-size:14px}
+  .group-create-field input,.group-create-field textarea{font-size:14px;line-height:1.6;padding:13px}
+  .group-create-field textarea{min-height:112px}
+  .group-privacy-option{padding:16px}
+  .profile-stats strong{font-size:20px}
+  .post-options-menu button,.comment-bubble p,.comment-input-wrap input{font-size:14px}
+  .comments-demo-note,.reply-target-label{font-size:11px}
+}
